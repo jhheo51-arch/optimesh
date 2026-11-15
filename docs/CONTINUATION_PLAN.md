@@ -1,0 +1,31 @@
+# OptiMesh 잔여 범위 실행 계획
+
+Authority: TED (parent orchestrator). User authorized remaining scope after Step 1. Existing owner 7a1ba1e7-c1f3-4c86-b8ac-bc84a7137f88; workspace wks_e619415517da936f; local daemon 127.0.0.1:6768; root /home/jhheo51/projects/optimesh.
+
+## Current stage: PAUSED by user — 2026-11-15 end-of-day
+
+User stopped follow-on work. Prompt0/Prompt1 bounded revalidation PASS: original43 tests, SQL14 and demo RC0; docs/verify-step0-step1/REPORT.md. All3 project agents idle/pending permission0 verified. StageB collection is PARTIAL/PAUSED, no final independent acceptance; docs/stage-b-qa/run-1/PAUSED.md preserves focus-return observation and dependent blocked row. Do not automatically resume any next-trigger below, repair, test, deploy or publish to GitHub. Explicit new user direction is required. At pause time a separate private GitHub repository was only proposed and no Git operation had run. Subsequent explicit user authorization permits ONLY private repository creation, checkpoint commit and push; docs/CHECKPOINT.md defines payload/status. Development, repair, release, deployment and further feature QA remain PAUSED.
+
+## Preserved Stage B checkpoint before user pause
+StageA candidate2 LOCAL mandatory gate accepted: independent run2 passed225 pytest, real HTTP and SQL/psycopg; parent verified91 hashes and all5 child RC0. Live external acceptance is still blocked/unexecuted. QA ef0df773-a93b-4d20-8b8b-ca993589da3b idle.
+Frontend owner 8937f1ba-9d70-4893-b110-49068ebbb377 owns frontend/** + docs/stage-b/frontend/**. Backend original owner 7a1ba1e7-c1f3-4c86-b8ac-bc84a7137f88 owns backend/** + additive migrations + docs/stage-b/backend/**. Wire contract and disjoint ownership in docs/stage-b/SHARED_CONTRACT.md; parent alone owns root state/shared files. Backend delivery received: producer tests69 focused+206 regression+19 priorQA (294 separate-run total), all7 bounded checks RC0; parent verified76 backend manifest entries. This is producer delivery, not independent StageB acceptance. Backend owner idle. Frontend delivery received: producer unit10, typecheck/build RC0, browser16 + actual unconfigured UI4, screenshots12, npm audit0; parent verified37 frontend component hashes and actual result counts. Both producers idle. Parent froze 146 combined original files in docs/stage-b-qa/candidate-1.json (tree d46af9dbe67cdd67453b63ef6f3bfe8223bfbc5003233204da2ad71087575a24). Independent QA uses existing non-producer session ef0df773-a93b-4d20-8b8b-ca993589da3b, read-only fixed target; writes confined to docs/stage-b-qa/run-1/** and owned scratch. Current acceptance is NOT ACCEPTED pending that local gate; QA brief at docs/stage-b-qa/QA_BRIEF.md. Next: verify dispatch, review bounded execution requests, collect independent verdict and route concrete repairs only if needed. No premature whole-product/live acceptance.
+
+## A implementation boundary — backend durable API + rollback
+Owner: original Step1 implementation session. Allowed writes backend/**, additive supabase/migrations/**, docs/stage-a/**, README.md, STATE.md, .gitignore (preserve all old patterns), .env.example (placeholders only). CONTRACTS.json, 001_init_optimesh.sql, Step1 evidence and frontend/** are read-only for this stage.
+
+Deliverables: FastAPI 4 contracted endpoints; authenticated ownership + role policy; durable plan/snapshot/audit and sandbox resources; execution claim/idempotency/conflict checks; real rollback and read-back; Supabase-compatible production repository/auth integration; repeatable token-free local quick start with explicit local-only identity isolation; setup example with no secrets.
+Exit: producer tests including restart, concurrent/duplicate approval, unauthorized/forged role, stale diff, partial rollback and failed writes; local HTTP end-to-end scenario with restart and rollback; existing 43 tests regressions preserved; SQL runtime checks for additions; raw commands/return codes; exact limitations; API contract handoff to next stage.
+Next trigger: parent verifies output, freezes stage-A candidate, then independent read-only backend QA. Route consolidated blockers back to same owner; after backend exit proceed B automatically.
+
+## B — LLM/SaaS integration + web client
+After A contract handoff, assign one disjoint frontend owner (frontend/** only, Next.js App Router/TS/Tailwind/Shadcn/UI) and original backend owner (backend/adapters + planner only) if their contract/read dependencies are stable. Include Diff checkbox approval, plan status, score/issues, rollback and audit/error display. No extra roles without concrete responsibility.
+Adapters must use allowlisted metadata operations and documented authorization; external connections off by default. Test with explicit local fixtures/transport doubles and distinguish from live tests. LLM structured output treated as untrusted, no arbitrary SQL/shell/tool dispatch. Actual remote writes require confirmed user sandbox target, plan approval, snapshot and read-back.
+Exit: local browser native-input e2e across scan → plan → selected approve → rollback; type/build tests; adapter contract and auth/network failure tests; no invented live claims.
+Next: freeze combined candidate and independent read-only QA.
+
+## C — actual configured service deployment/validation
+Current blocker: no project env files or SUPABASE/DATABASE_URL/LLM/GitHub/Notion settings found (names-only discovery; no secrets read). Ask user for non-secret project reference and preferred SaaS sandbox when required. Secrets must be entered by user through secure local environment/vault, not pasted into chat or stored in briefs. Do not assume another app's credentials are reusable. No remote migration or mutation until target/environment confirmed; no destructive migration without explicit approval.
+Exit: actual Supabase migration and isolation checks, live model structured planning, connected SaaS read scan, then explicitly approved safe write/read-back/rollback on sandbox. Missing credentials remain BLOCKED, not simulated acceptance.
+
+## Reporting
+Report substantive milestones/blockers only, not every routine permission receipt. Completion callbacks drive next stage; do not poll active agents. Keep immutable previous evidence. Local passing, production-ready code, configured/live connections and deployment are separate acceptance levels.

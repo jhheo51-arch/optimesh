@@ -1,0 +1,40 @@
+# OptiMesh 작업 상태
+
+## 현재 단계와 다음 트리거
+
+2026-11-15 22:54 KST 사용자 지시로 오늘 작업 종료. **프롬프트0 준비/계약 및 프롬프트1은 재검증 PASS**: 원래43테스트/SQL14/부분55→60·전체55→100 데모 모두 RC0. 보고서 docs/verify-step0-step1/REPORT.md. **후속 StageB는 PARTIAL/PAUSED, 최종 독립 수락 없음**. 독립 QA의 승인 Dialog Escape 후 포커스 복귀 관측은 미수리 보류이며 docs/stage-b-qa/run-1/PAUSED.md에 실패·중단 증거 보존. backend/frontend/QA 세션 모두 idle·pending permission0 확인. 사용자 새 지시 전 자동 개발·수리·추가 QA·배포·GitHub 생성/업로드를 시작하지 않는다. 작업 중단 당시 GitHub는 제안만 했고 .git은 미초기화였다. 이후 사용자가 **별도 private 저장소 생성·커밋·업로드만 허용**했으므로 해당 소스 체크포인트 업로드는 예외로 수행한다. 이는 개발·수리·추가 QA 재개나 배포 승인이 아니다. 저장소 내용/보류 상태는 docs/CHECKPOINT.md를 따른다.
+
+아래 내용은 이전 StageA/repair 시점의 **역사 기록**이며 최신 상태·다음 단계의 권위가 아니다. 최신 단계는 docs/CONTINUATION_PLAN.md와 위 재검증/중단 보고서를 참조한다.
+
+## 계약과 구현
+
+CONTRACTS.json, 001 migration, Step1 증거 및 manifest 변경 없음. StateGraph + MemorySaver, interrupt_before=["executor"], callable tool_executor 유지. DB 원본 plan UUID로 복원하는 선택적 persisted_plan_id seam만 기존 코어에 추가했다. 공개 상태 enum에 FAILED/AUDITED/UNKNOWN을 추가하지 않았다.
+
+FastAPI의 scan/plan/approve/rollback 구현. JWT identity에서 actor UUID·server app_metadata 역할을 유도하고 소유권을 모든 endpoint에서 검사한다. PM notion / DEV github+supabase / ADMIN 전체라는 기본 서버 정책과 body_role mismatch 거부를 적용한다. local mode는 명시적·서명 token·loopback 전용이다.
+
+SQLite dev/test 또는 실제 psycopg PostgreSQL 저장소를 제공한다. 추가 002 내부 테이블에 sandbox 자원·claim·선택·영수증·오류를 영속 저장한다. 원본 hash와 live before-image를 검사하고 snapshot을 먼저 commit한다. 쓰기/재조회/감사 실패는 EXECUTED 금지. 만료 claim은 fence하고 UNKNOWN 내부 결과를 기록하며 쓰기를 재생하지 않는다. rollback은 실제 시도/변경 영수증과 snapshot으로 제한하고 후속 변경 충돌을 거부하며 검증 성공 때만 ROLLED_BACK이다.
+
+## 실제 실행 증거
+
+- 기존 회귀 43 passed / 신규 55 passed, 분리 합계 98. 각 실행의 13 warnings는 의존성의 Python 3.14 deprecation이다.
+- 실제 uvicorn loopback HTTP: 부분 55→60→서버 재시작→중복 없음→55, audit 2개. 전체 55→100→55, audit 10개. 익명/교차 소유권/역할 불일치 거부.
+- 별도 프로세스 claim 경쟁, 실제 child os._exit(17) 뒤 부분 실행 복구·fencing·rollback, 감사 SQL 실패와 stale diff/손상 snapshot 등을 검증했다.
+- PGlite 001 14개 + 002 8개 검사, 실제 psycopg SQL 저장소 + LangGraph 55→100→55 성공. wire probe는 단일 비TLS 연결 재사용이며 원격 PostgreSQL TLS/다중 세션 검증이 아니다.
+- 일괄 최종 runner에서 OpenAPI helper import 오류 1건이 있었고 별도 경로 수정 후 생성 RC=0. 변경 없는 테스트를 재실행하지 않았다. 초기 실패와 각 RC를 모두 보존했다.
+- 상세 인계: docs/stage-a/API_HANDOFF.md, OpenAPI: docs/stage-a/openapi.json, 증거/RED/GREEN: docs/stage-a/evidence/, 실행 보고: docs/stage-a/EXECUTION_REPORT.md.
+- Python 3.14.4; FastAPI 0.163.1, Uvicorn 0.54.0, PyJWT 2.15.1, psycopg 3.3.9, LangGraph 1.2.22. backend venv/lock만 사용했다. 시스템 apt/daemon/Hermes/전역 패키지 변경 없음.
+
+## 외부 차단·한계
+
+실제 Supabase DSN/로그인 권한/CA, issuer/JWKS, auth.users 및 server app_metadata 역할/소유권 provisioning이 없다. 원격 migration·실제 JWT/TLS 연결·배포는 미실행이며 credential은 안전한 환경으로 주입해야 한다. SQLite를 Supabase라고 부르지 않는다. production repository도 현재 DB sandbox metadata만 다루고 실제 SaaS를 호출하지 않는다.
+
+MemorySaver는 영속화하지 않으며 DB 재구성으로 보완한다. DB 손실·관리자 조작·원격 네트워크 exactly-once를 보장하지 않는다. failed/중단 rollback 자동 이어하기와 운영자 재조정 UI/endpoint는 미구현이며 안전하게 차단한다. local token은 1시간이며 refresh endpoint는 없다. 원격 LLM/SaaS adapter와 web client는 QA 뒤 후속 범위다.
+
+## Repair-1 — B1/N1 정책 명확화와 검증
+
+- B1: 모든 업무 endpoint는 검증된 서버 관리 PM/DEV/ADMIN 역할을 요구한다. 누락·null·미인식·잘못된 app_metadata/역할은 API 경계에서 DB 호출 전 정제된 401/403으로 거부한다. user_metadata/body로 대체하지 않는다. 기존 소유권·역할별 자원 범위는 유지한다.
+- N1: apply의 attempted marker와 실제 쓰기 각각의 트랜잭션, finish의 감사/완료 트랜잭션에서 authoritative token/phase/lease를 workspace 잠금 아래 검사한다. 만료 시 claim_expired, 묵시 갱신/receipt/자원/audit 쓰기 없음. 유효 claim의 갱신과 기존 recover의 UNKNOWN/fencing/무재생 의미는 유지한다.
+- 실제 RED 42 failed/66 passed → 집중 GREEN 108 passed. 기존 회귀 98 passed와 수정하지 않은 원본 QA 10 passed를 수정 후 각각 한 번 실행했다. 각 pytest 실행은 13개 기존 의존성 경고를 포함한다.
+- 실제 loopback uvicorn restart/rollback 흐름 1회, PGlite 추가 8 checks + 실제 psycopg/LangGraph 흐름 1회 모두 RC=0. 신규 원문은 docs/stage-a-repair-1/evidence/에만 저장했다.
+- QA의 candidate-1 FAIL/verdict, 원본 테스트, 과거 증거/manifest·계약·migration·locks·ignore는 보존한다. 원본 QA 재실행 통과는 독립 재승인이 아니다. 수정 hash/lineage는 docs/stage-a-repair-1/artifacts.json, 보고는 REPORT.md다.
+- B1은 교차 tenant/승격 입증이 아닌 read 정책 모호함, N1은 중복 실행 입증이 아닌 expiry 의미 차이였다. 그 외 N2(중단 rollback 자동 이어하기 없음)와 live Supabase/JWKS/TLS/다중 세션/원격 exactly-once 한계는 그대로다. 추가 단계는 시작하지 않았다.

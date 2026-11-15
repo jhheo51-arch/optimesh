@@ -1,0 +1,35 @@
+# OptiMesh (옵티메시)
+
+범용 SaaS 메타데이터 오퍼레이터: Diagnose → Plan → Approve → Execute & Verify → Rollback.
+
+현재는 **개발 체크포인트**다. 프롬프트0 계약·준비 및 프롬프트1(DB·TypedDict·LangGraph·점수 계산)은 로컬 재검증을 통과했다. 이후 API·인증·영속 실행/롤백·Next.js UI·어댑터/선택적 LLM 경로를 추가했지만 **후속 Stage B 독립 QA는 사용자 지시로 PAUSED이며 전체 수락·출시 판정은 아니다**. 승인 창을 Escape로 닫은 뒤 포커스 복귀가 되지 않은 관측도 보류 중이다. 실제 SaaS·Supabase·LLM 연결/배포는 미실행이다. [현재 체크포인트·업로드 범위](docs/CHECKPOINT.md)를 먼저 확인한다.
+
+실제 FastAPI 4개 endpoint, 검증된 identity 기반 소유권/역할 범위, 영속 계획·선택 영수증·감사·sandbox 자원, 실행 전 snapshot commit, 재시작 fencing, rollback을 제공한다. LangGraph StateGraph + MemorySaver와 `executor` 노드/`tool_executor` 함수 매핑을 유지한다.
+
+[API 인계·복구·외부 설정](docs/stage-a/API_HANDOFF.md), [OpenAPI](docs/stage-a/openapi.json), [실행 보고·원문 증거](docs/stage-a/EXECUTION_REPORT.md)를 참조한다. 기존 Step 1의 미구현 목록은 과거 기록이며 현재 상태는 Stage A 문서와 STATE.md가 대체한다. `CONTRACTS.json`, `001` migration과 과거 Step 1 증거/manifest는 보존했다.
+
+일반 환경의 설치와 명시적 local quick start:
+
+```bash
+python3 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.lock
+cd backend
+npm ci --ignore-scripts --no-audit --no-fund
+.venv/bin/python -m app.cli --local-dir .data init
+.venv/bin/python -m app.cli --local-dir .data serve --port 8000
+```
+
+로컬 서버는 loopback에만 bind한다. token/secret은 `.data/`의 private 파일에 저장하며 출력하지 않는다. 실제 HTTP 호출 예와 ensurepip 없는 호스트의 기존 pip workaround는 인계 문서에 있다. production은 환경변수를 명시적으로 설정해야 하며 인증 없는 자동 fallback은 없다. `.env.example`은 placeholder만 포함하고 자동 로드되지 않는다.
+
+초기 Stage A 시점의 검증 기록은 다음과 같다(최신 체크포인트의 전체 수락 판정이 아님): 기존 pytest 43개 + 신규 55개, 총 98개 분리 통과(각 실행 13개 dependency warning), 실제 uvicorn 재시작 HTTP, 부분 55→60→55 및 전체 55→100→55다. 격리 PGlite의 기존 SQL 14개 + 추가 8개 검사와 psycopg/LangGraph 저장·복구 흐름을 통과했다. PGlite wire 검증은 단일 비TLS 연결을 재사용하는 제한이 있으며 실패한 초기 실험도 증거에 남겼다.
+
+```bash
+# backend cwd; label은 매번 새 이름
+.venv/bin/python scripts/stage_a_verify.py review-new-label
+```
+
+SQLite는 dev/test fallback이다. Production 저장소는 psycopg/Supabase PostgreSQL과 verify-full TLS를 대상으로 하지만 현재 credential/target이 없어 실제 원격 연결·migration·배포는 미실행이다. MemorySaver 자체는 비영속이며 DB의 정확한 원본 계획으로 런타임을 재구성한다. 원격 exactly-once나 DB 관리자까지 막는 감사 불변성을 보장하지 않는다. LLM·실제 SaaS·프런트엔드는 다음 단계이며 이 Stage A에서는 구현하지 않았다.
+
+Repair-1은 scan/plan을 포함한 모든 업무 endpoint에서 서버 관리 PM/DEV/ADMIN 역할을 필수로 하고, 역할 누락·잘못된 metadata는 DB 호출 전에 거부한다. 실행·rollback apply의 각 트랜잭션 및 finish는 잠금 아래 token/phase/lease를 검사하며 만료 claim을 쓰거나 묵시 갱신하지 않는다. 소유권·자원 범위와 기존 recover/fencing/무재생 정책은 유지한다.
+
+이번 제한된 재검증: 집중 108개, 기존 회귀 98개, 수정하지 않은 원본 QA 10개가 각각 통과했다. HTTP 재시작/복구 1회와 PGlite 8개 검사+psycopg 흐름도 통과했다. 이는 부모의 독립 재승인이나 Supabase live 검증을 뜻하지 않는다. [수정·실행·제약 보고](docs/stage-a-repair-1/REPORT.md)를 참조한다.

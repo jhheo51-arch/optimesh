@@ -1,0 +1,11 @@
+import {z} from 'zod';
+export const Role=z.enum(['PM','DEV','ADMIN']);
+const Obj=z.record(z.string(),z.unknown());
+export const Item=z.object({id:z.string(),target_resource:z.string(),action_type:z.string(),before:Obj,after:Obj,resource_ref:z.object({workspace_id:z.uuid(),saas_type:z.enum(['github','supabase','notion']),id:z.string()})});
+export const Scan=z.object({workspace_id:z.uuid(),health_score:z.number().int().min(0).max(100),raw_health_score:z.number().int(),collected_at:z.string(),issues:z.array(Item.extend({kind:z.string(),severity:z.enum(['Critical','Medium','Low'])}))});
+const Receipt=z.object({item_id:z.string(),target_resource:z.string(),attempted:z.boolean(),write_ok:z.boolean(),verified:z.boolean(),actual:Obj.nullable().optional(),error:z.string().nullable().optional(),unknown:z.boolean().default(false)});
+const ErrorItem=z.object({code:z.string(),message:z.string(),item_id:z.string().nullable().optional()});
+export const Plan=z.object({plan_id:z.uuid(),workspace_id:z.uuid(),status:z.enum(['PENDING','APPROVED','REJECTED','EXECUTED','ROLLED_BACK']),plan:z.array(Item),approved_item_ids:z.array(z.string()),execution_results:z.array(Receipt),rollback_results:z.array(Receipt),errors:z.array(ErrorItem),audit:z.array(z.object({id:z.uuid(),plan_id:z.uuid(),actor_id:z.uuid(),actor_role:Role,action_type:z.string(),target_resource:z.string(),executed_at:z.string(),result_status:z.string()}))});
+export const ApiError=z.object({error:ErrorItem});
+export type PlanData=z.infer<typeof Plan>; export type ScanData=z.infer<typeof Scan>;
+export type SessionView={user:string;role:z.infer<typeof Role>;mode:'local'|'supabase';workspaces:string[];expires:number};

@@ -1,0 +1,151 @@
+{
+  "project": "OptiMesh",
+  "precedence": "User prompt 0 final contracts override conflicting PDF details. Changes require explicit user approval.",
+  "stack": {
+    "backend": [
+      "Python 3.11+",
+      "FastAPI",
+      "LangGraph StateGraph",
+      "MemorySaver"
+    ],
+    "interrupt_before": [
+      "executor"
+    ],
+    "frontend": [
+      "Next.js App Router",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn/UI"
+    ],
+    "database": "Supabase PostgreSQL"
+  },
+  "tables": {
+    "workspaces": {
+      "columns": [
+        "id",
+        "user_id",
+        "saas_type",
+        "encrypted_token",
+        "last_health_score",
+        "updated_at"
+      ],
+      "enums": {
+        "saas_type": [
+          "github",
+          "supabase",
+          "notion",
+          "mock"
+        ]
+      }
+    },
+    "execution_plans": {
+      "columns": [
+        "id",
+        "workspace_id",
+        "user_prompt",
+        "plan_json",
+        "status",
+        "rollback_snapshot",
+        "created_at"
+      ],
+      "enums": {
+        "status": [
+          "PENDING",
+          "APPROVED",
+          "REJECTED",
+          "EXECUTED",
+          "ROLLED_BACK"
+        ]
+      }
+    },
+    "audit_logs": {
+      "columns": [
+        "id",
+        "plan_id",
+        "actor_id",
+        "actor_role",
+        "action_type",
+        "target_resource",
+        "executed_at",
+        "result_status"
+      ],
+      "enums": {
+        "actor_role": [
+          "PM",
+          "DEV",
+          "ADMIN"
+        ]
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/scan",
+      "behavior": "Collect workspace metadata, diagnose with rules, return Health Score 0..100 and issues."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/plan",
+      "behavior": "Accept natural-language instruction, run LangGraph and interrupt before executor; return plan_id and Before/After Diff JSON."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/plan/{plan_id}/approve",
+      "required_fields": [
+        "approved_item_ids",
+        "actor_role"
+      ],
+      "behavior": "Resume execution for selected approved items only and record audit logs."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/plan/{plan_id}/rollback",
+      "behavior": "Restore prior state from execution_plans.rollback_snapshot and record audit logs."
+    }
+  ],
+  "pdf_requirements": {
+    "source_pages": [
+      2,
+      3,
+      4
+    ],
+    "health_score_formula": "100 - (Critical * 15 + Medium * 5 + Low * 1)",
+    "score_range": [
+      0,
+      100
+    ],
+    "mock_sandbox": {
+      "requires_token": false,
+      "initial_score": 55,
+      "issues": [
+        {
+          "kind": "GitHub stale PR",
+          "count": 2,
+          "penalty_each": 5
+        },
+        {
+          "kind": "Supabase table without RLS",
+          "count": 2,
+          "penalty_each": 15
+        },
+        {
+          "kind": "Notion page without owner",
+          "count": 1,
+          "penalty_each": 5
+        }
+      ],
+      "expected_score_after_full_remediation": 100
+    },
+    "guardrails": [
+      "Read-only diagnosis",
+      "Before/After JSON Diff",
+      "Granular checkbox approval",
+      "Snapshot immediately before mutation",
+      "Immutable audit log",
+      "Read-back verification after mutation",
+      "Rollback",
+      "Mock Sandbox Quick Start"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+export class Fault extends Error { constructor(public status:number, public code:string) {super(code);} }
+export function appOrigin() { const raw=process.env.OPTIMESH_APP_ORIGIN; if(!raw) throw new Fault(503,'setup_required'); const u=new URL(raw); if(u.origin!==raw || u.username || u.password) throw new Fault(503,'setup_required'); return u; }
+export function checkOrigin(r:Request) { const u=appOrigin(); if(r.headers.get('host')!==u.host || r.headers.get('origin')!==u.origin || !['same-origin','none',null].includes(r.headers.get('sec-fetch-site'))) throw new Fault(403,'origin_forbidden'); }
+export function backendPath(a:string,id?:string):string { if(a==='scan'||a==='plan') {if(id) throw new Fault(422,'invalid_request'); return '/api/v1/'+a;} if((a==='approve'||a==='rollback') && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||'')) return `/api/v1/plan/${id}/${a}`; throw new Fault(422,'invalid_request'); }

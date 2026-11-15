@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';import './globals.css';export const metadata:Metadata={title:'OptiMesh · 거버넌스 워크벤치',description:'진단 근거, 명시적 승인 및 실행 검증'};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="ko" className="dark"><body>{children}</body></html>;}
