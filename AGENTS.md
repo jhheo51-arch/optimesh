@@ -22,6 +22,7 @@ Before planning or implementing in this repository, read:
 
 ## Scope and evidence discipline
 
+- **Current authorized task (Prompt 2 received):** bounded Step2 adapters/Mock/API compatibility implementation, governed by `docs/step2/IMPLEMENTATION_BRIEF.md`. User explicitly chose GH-02 safe-candidate diagnosis only; block all branch deletion/restoration. No roadmap integrations, business CLI, semantic-AI expansion or old combined browser-QA repair are included. Earlier pre-Prompt-2 records are historical, not evidence that this prompt is still missing.
 - Follow the latest explicit user task. Direction documentation alone does not authorize resumed implementation, remote API writes, migrations or deployment.
 - Preserve original contracts/migrations and historical evidence. Propose reviewed compatible changes before extending hard-coded provider/permission boundaries.
 - Keep implemented code, mocked/local tests, planned capabilities and live acceptance separate. Salesforce/NAVER WORKS are not implemented merely because they appear in the direction document.

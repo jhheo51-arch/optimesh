@@ -1,10 +1,10 @@
-# OptiMesh development checkpoint — 2026-11-15
+# OptiMesh development checkpoint — 2026-11-16
 
 ## Status and upload boundary
 
-**Pre-Prompt-2 preparation (2026-11-16):** `PROMPT2_READINESS.md` is the latest local-check/readiness summary. The user approved the 1+1 and Web + CLI direction. Bounded original Python43, SQL14, demo, current CLI help, frontend unit10/type/build all returned RC0; unchanged contracts and current closed/non-archived sessions were checked. Only documentation is synchronized, not new code/adapters or resumed independent QA. Prompt 2 has not yet been supplied.
+**Current: Step2 backend LOCAL PASS (2026-11-16).** Prompt2 was received and reconciled; adapter ABC/five methods, real GitHub REST GH-01, diagnostic-only GH-02, token-free-SaaS Mock55→100→55 and compatible four-route packaging are implemented. User explicitly chose no branch deletion/restoration. Candidate1's pagination FAIL is preserved; bounded repair and candidate2 independent recheck passed. Existing275, producerStep2 172, unchanged independent51, extra independent security10, isolated SQL14 and actual parent HTTP9 workflows passed, with source74-file hashes checked. Frontend unit10/type passed; old combined browser QA was not resumed. Read [current acceptance](step2/ACCEPTANCE.md) and [independent recheck](step2/QA_RECHECK.md). `PROMPT2_READINESS.md` is historical readiness, not a still-missing prompt.
 
-**Direction correction (2026-11-16):** Read `PROJECT_DIRECTION.md` before further work: **Jira Cloud + Confluence Cloud owner/task/document policy operations product (1) + Salesforce CRM application/career evidence (+1)**, preserving the original MeshMesh-inspired approval loop. The Salesforce-first/Jira-Confluence-deferred advice is superseded. Hyundai AutoEver is a new-graduate recruitment goal; a different experienced posting's 3-year condition does not apply. NAVER WORKS remains mandatory before submission. `CLI_DESIGN.md` proposes a thin shared-API CLI without replacing Web; current CLI has init/serve only (help RC0). This correction is documentation-only: no new adapters/business CLI, contract migration, QA repair or live validation. Implementation remains paused until Prompt 2 is received and reconciled.
+**Direction preserved (2026-11-16):** Read `PROJECT_DIRECTION.md` before further work: **Jira Cloud + Confluence Cloud owner/task/document policy operations product (1) + Salesforce CRM application/career evidence (+1)**, preserving the original MeshMesh-inspired approval loop. The Salesforce-first/Jira-Confluence-deferred advice is superseded. Hyundai AutoEver is a new-graduate recruitment goal; a different experienced posting's 3-year condition does not apply. NAVER WORKS remains mandatory before submission. `CLI_DESIGN.md` proposes a thin shared-API CLI without replacing Web; current CLI has init/serve only. These new roadmap integrations/business commands/semantic AI are not part of this Step2. Earlier direction-only synchronization is not current implementation status.
 
 This is the current source checkpoint, **not a production release and not the original Step 1-only tree**.
 
@@ -12,7 +12,7 @@ This is the current source checkpoint, **not a production release and not the or
 - API/auth/durable execution/rollback, frontend and adapter/optional LLM integration are later work. Producer tests exist, but combined independent Stage B QA is **PARTIAL / PAUSED at the user's request**.
 - The independent browser collection observed missing focus return to the approval button after closing its Dialog with Escape. A subsequent dependent rollback row did not run through its prerequisite; it is not counted as a separate rollback defect. No repair was performed at upload time.
 - Real Supabase/JWKS/TLS/production PostgreSQL concurrency, live SaaS/LLM operations and deployment remain unexecuted. Local SQLite/PGlite and explicit transport doubles are not live-service evidence.
-- Upload authorization covers private repository creation, this source commit and push only. It does not resume development/QA, create a release, publish publicly, deploy or run remote migrations.
+- Original upload authorization was private-checkpoint-only. Later Prompt2 separately authorized this bounded implementation and local recheck. The current reviewed source checkpoint still does not authorize a release, public visibility, deployment, remote migrations, old browser-QA repair or automatic next-phase implementation.
 
 ## Included
 
@@ -52,4 +52,5 @@ Frontend: follow [frontend README](../frontend/README.md), with a trusted loopba
 - [API handoff](stage-a/API_HANDOFF.md) and [OpenAPI](stage-a/openapi.json)
 - [Backend configuration and limits](stage-b/backend/SETUP.md)
 - [Frontend setup/security limits](../frontend/README.md)
-- [Paused orchestration state](../STATE.md)
+- [Current Step2 acceptance](step2/ACCEPTANCE.md) and [preserved initial FAIL](step2/QA_REPORT.md)
+- [Current orchestration state and preserved pauses](../STATE.md)

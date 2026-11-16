@@ -15,7 +15,10 @@ def validate_connection(value):
     d=dict(value);kind=d.get('kind')
     fields={'github':{'owner','repo','stale_days'},'notion':{'data_source_id','property_id','owner_user_id'},'supabase':{'project_ref','schema','tables'}}
     common={'kind','token','planner_mode','allow_writes'}
-    if type(kind) is not str or kind not in fields or set(d)!=common|fields[kind]:raise DomainError('connection_config_invalid',503)
+    if type(kind) is not str or kind not in fields:raise DomainError('connection_config_invalid',503)
+    optional={'branch_diagnostics'} if kind=='github' else set()
+    if not common|fields[kind]<=set(d) or set(d)-(common|fields[kind]|optional):raise DomainError('connection_config_invalid',503)
+    if 'branch_diagnostics' in d and type(d['branch_diagnostics']) is not bool:raise DomainError('connection_config_invalid',503)
     if not isinstance(d['token'],str) or not 1<=len(d['token'])<=8192 or any(c in d['token'] for c in '\r\n') or d['planner_mode'] not in ('rule','anthropic') or type(d['allow_writes']) is not bool:raise DomainError('connection_config_invalid',503)
     if kind=='github':
         if any(not isinstance(d[k],str) or not SLUG.fullmatch(d[k]) or d[k] in ('.','..') for k in ('owner','repo')) or type(d['stale_days']) is not int or not 1<=d['stale_days']<=3650:raise DomainError('connection_config_invalid',503)

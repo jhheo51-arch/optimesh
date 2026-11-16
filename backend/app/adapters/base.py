@@ -1,14 +1,73 @@
-from typing import Protocol
+from abc import ABC,abstractmethod
 import httpx
 from ..durable import DomainError
 
-class BaseSaaSAdapter(Protocol):
+class BaseSaaSAdapter(ABC):
+    """Adapter metadata plus authorized durable lifecycle; no alternate write path."""
     kind: str
     allow_writes: bool
-    def collect(self)->list[dict]:...
-    def read_resource(self,resource_id:str)->dict:...
-    def write(self,resource_id:str,value:dict)->None:...
-    def restore(self,resource_id:str,value:dict)->None:...
+
+    @abstractmethod
+    def fetch_metadata(self) -> list[dict]: ...
+    @abstractmethod
+    def run_diagnostics(self,metadata: list[dict] | None=None) -> list[dict]: ...
+    @abstractmethod
+    def execute_plan(self,plan_id: str,actor,approved_item_ids: list[str],actor_role: str) -> dict: ...
+    @abstractmethod
+    def create_snapshot(self,resource_ids: list[str],actor) -> dict: ...
+    @abstractmethod
+    def restore_snapshot(self,plan_id: str,actor,actor_role: str) -> dict: ...
+
+class DurableLifecycleAdapter(BaseSaaSAdapter):
+    """Five-name facade over existing adapters and the single durable Service path."""
+    @abstractmethod
+    def collect(self) -> list[dict]: ...
+    @abstractmethod
+    def read_resource(self,resource_id: str) -> dict: ...
+    @abstractmethod
+    def write(self,resource_id: str,value: dict) -> None: ...
+    @abstractmethod
+    def restore(self,resource_id: str,value: dict) -> None: ...
+
+    def fetch_metadata(self):
+        return self.collect()
+
+    def run_diagnostics(self,metadata=None):
+        from copy import deepcopy
+        rows=self.fetch_metadata() if metadata is None else metadata
+        return deepcopy([r for r in rows if r.get('diagnostic_only') or r['value']!=r['desired']])
+
+    def _bound(self,actor,plan_id=None):
+        binding=getattr(self,'_lifecycle_binding',None)
+        if binding is None:raise DomainError('adapter_context_required')
+        store,wid,expected_binding=binding
+        if actor.role not in ('PM','DEV','ADMIN'):raise DomainError('role_not_authorized',403)
+        store.authorize_workspace(wid,actor)
+        with store.tx() as db:
+            cfg,current_binding=store.registry.connection(db,wid)
+            if current_binding!=expected_binding or (cfg['kind'] if cfg else 'mock')!=self.kind:raise DomainError('connection_changed')
+        if plan_id and store.view(plan_id,actor)['workspace_id']!=wid:raise DomainError('adapter_workspace_mismatch')
+        return store,wid
+
+    def execute_plan(self,plan_id,actor,approved_item_ids,actor_role):
+        from ..service import Service
+        store,wid=self._bound(actor,plan_id)
+        return Service(store).execute(plan_id,actor,approved_item_ids,actor_role)
+
+    def create_snapshot(self,resource_ids,actor):
+        """Authorized read-only preview; approved execution commits its own live snapshot."""
+        from copy import deepcopy
+        self._bound(actor)
+        if not isinstance(resource_ids,list) or not resource_ids or any(type(i) is not str for i in resource_ids) or len(resource_ids)!=len(set(resource_ids)):raise DomainError('invalid_selected_ids')
+        rows={r['id']:r for r in self.fetch_metadata()}
+        if not set(resource_ids)<=rows.keys():raise DomainError('invalid_selected_ids')
+        if any(rows[i].get('diagnostic_only') for i in resource_ids):raise DomainError('diagnostic_only_resource')
+        return {i:deepcopy(self.read_resource(i)['value']) for i in resource_ids}
+
+    def restore_snapshot(self,plan_id,actor,actor_role):
+        from ..service import Service
+        store,wid=self._bound(actor,plan_id)
+        return Service(store).rollback(plan_id,actor,actor_role)
 
 class OfficialHTTP:
     def __init__(self,origin,headers,client_factory=None):

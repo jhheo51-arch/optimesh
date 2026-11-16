@@ -7,7 +7,8 @@ from .durable import DomainError
 class ReferencedPlanner:
     def __init__(self,wid): self.wid=wid
     def plan(self,context,prompt):
-        items=RulePlanner().plan(context,prompt)
+        executable={**context,'resources':[r for r in context['resources'] if not r.get('diagnostic_only')]}
+        items=RulePlanner().plan(executable,prompt)
         resources={r['id']:r for r in context['resources']}
         for item in items:
             r=resources[item['target_resource']]
@@ -42,6 +43,11 @@ class Service:
         self.store.authorize_workspace(wid,actor)
         context=self.store.collect(wid)
         issues=ReferencedPlanner(wid).plan(context,'diagnose')
+        # GH-02 observations use the existing Issue shape but never a remediation.
+        issues.extend({'id':r['id'],'target_resource':r['id'],'action_type':'DIAGNOSTIC_ONLY',
+            'before':deepcopy(r['value']),'after':deepcopy(r['value']),
+            'resource_ref':{'workspace_id':wid,'saas_type':r['saas_type'],'id':r['id']}}
+            for r in context['resources'] if r.get('diagnostic_only'))
         counts={s:sum(r['severity']==s and r['value']!=r['desired'] for r in context['resources']) for s in ('Critical','Medium','Low')}
         score=health_score(counts['Critical'],counts['Medium'],counts['Low'])
         by_id={r['id']:r for r in context['resources']}

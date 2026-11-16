@@ -6,10 +6,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from .auth import Identity, Settings, Verifier
-from .durable import DomainError
-from .integration import IntegratedStore as Store
-from .service import Service
+from ..auth import Identity, Settings, Verifier
+from ..durable import DomainError
+from ..integration import IntegratedStore as Store
+from ..service import Service
 
 Role=Literal['PM','DEV','ADMIN']
 Status=Literal['PENDING','APPROVED','REJECTED','EXECUTED','ROLLED_BACK']
@@ -86,7 +86,8 @@ bearer=HTTPBearer(auto_error=False,description='Verified Supabase JWT in product
 def create_app(settings:Settings|None=None):
     settings=settings or Settings.from_env()
     verifier=Verifier(settings)
-    store=Store(settings.database,settings.scopes,settings.lease_seconds)
+    from . import Store as store_factory  # Preserve app.api.Store injection seam.
+    store=store_factory(settings.database,settings.scopes,settings.lease_seconds)
     service=Service(store)
     app=FastAPI(title='OptiMesh Stage B backend',version='0.3.0',description='Durable metadata API. Default: Mock Sandbox with rules. External adapters require encrypted trusted server configuration; opt-in LLM selects constrained metadata only. Production identity requires verified server-managed role. No live account verification is claimed.')
     app.state.store=store;app.state.service=service

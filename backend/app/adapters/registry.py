@@ -4,14 +4,10 @@ from .notion import NotionAdapter
 from .supabase import SupabaseAdapter
 from ..durable import Store,DomainError,digest
 
-class MockAdapter:
-    kind='mock';allow_writes=True
-    def __init__(self,store,wid):self.store=store;self.wid=wid
-    def collect(self):return Store.collect(self.store,self.wid)['resources']
-    def read_resource(self,rid):
-        with self.store.tx() as db:return Store._resource(self.store,db,self.wid,rid)
-    def write(self,rid,value):raise DomainError('mock_requires_durable_apply')
-    def restore(self,rid,value):self.write(rid,value)
+from .mock_adapter import MockSandboxAdapter
+
+# Legacy import is the same concrete class, not a second implementation.
+MockAdapter=MockSandboxAdapter
 
 class AdapterRegistry:
     def __init__(self,vault=None,client_factory=None):self.vault=vault;self.client_factory=client_factory
@@ -28,4 +24,6 @@ class AdapterRegistry:
         cfg,binding=self.connection(db,wid)
         if cfg is None:return MockAdapter(store,wid)
         types={'github':GitHubAdapter,'notion':NotionAdapter,'supabase':SupabaseAdapter}
-        return types[cfg['kind']](cfg,self.client_factory)
+        adapter=types[cfg['kind']](cfg,self.client_factory)
+        adapter._lifecycle_binding=(store,wid,binding)
+        return adapter
