@@ -2,6 +2,10 @@
 
 ## 현재 단계와 다음 트리거
 
+**2026-11-16 방향성 갱신:** 사용자 목표가 현대오토에버 Salesforce CRM 개발·운영 직무로 구체화됐다. 현재 제작 방향의 기준은 `docs/PROJECT_DIRECTION.md`이며 Salesforce CRM 중심·분석 프로세스/네이티브 개발 증명·최종 제출 전 NAVER WORKS 연동을 명시한다. 이전 Jira/Confluence-first 추천은 보류. 이번 허용 범위는 별도 MD와 진입점 문서의 커밋·비공개 GitHub 동기화이며 구현·외부 연결·원격 migration·배포 재개가 아니다. 기존 코드/CONTRACTS.json/마이그레이션은 변경하지 않았다. Salesforce·네이버웍스는 계획/미구현, 기존 후속 QA는 PAUSED다.
+
+### 아래는 2026-11-15 중단 시점의 구현 상태 기록
+
 2026-11-15 22:54 KST 사용자 지시로 오늘 작업 종료. **프롬프트0 준비/계약 및 프롬프트1은 재검증 PASS**: 원래43테스트/SQL14/부분55→60·전체55→100 데모 모두 RC0. 보고서 docs/verify-step0-step1/REPORT.md. **후속 StageB는 PARTIAL/PAUSED, 최종 독립 수락 없음**. 독립 QA의 승인 Dialog Escape 후 포커스 복귀 관측은 미수리 보류이며 docs/stage-b-qa/run-1/PAUSED.md에 실패·중단 증거 보존. backend/frontend/QA 세션 모두 idle·pending permission0 확인. 사용자 새 지시 전 자동 개발·수리·추가 QA·배포·GitHub 생성/업로드를 시작하지 않는다. 작업 중단 당시 GitHub는 제안만 했고 .git은 미초기화였다. 이후 사용자가 **별도 private 저장소 생성·커밋·업로드만 허용**했으므로 해당 소스 체크포인트 업로드는 예외로 수행한다. 이는 개발·수리·추가 QA 재개나 배포 승인이 아니다. 저장소 내용/보류 상태는 docs/CHECKPOINT.md를 따른다.
 
 아래 내용은 이전 StageA/repair 시점의 **역사 기록**이며 최신 상태·다음 단계의 권위가 아니다. 최신 단계는 docs/CONTINUATION_PLAN.md와 위 재검증/중단 보고서를 참조한다.

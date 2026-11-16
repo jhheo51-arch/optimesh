@@ -2,7 +2,11 @@
 
 Authority: TED (parent orchestrator). User authorized remaining scope after Step 1. Existing owner 7a1ba1e7-c1f3-4c86-b8ac-bc84a7137f88; workspace wks_e619415517da936f; local daemon 127.0.0.1:6768; root /home/jhheo51/projects/optimesh.
 
-## Current stage: PAUSED by user — 2026-11-15 end-of-day
+## Current stage: PAUSED implementation; 2026-11-16 direction-document synchronization
+
+Latest strategy authority: `docs/PROJECT_DIRECTION.md`. The user now targets Hyundai AutoEver's Salesforce CRM role and requires NAVER WORKS integration before final submission. Salesforce-first CRM analysis/governed execution supersedes the earlier Jira/Confluence-first recommendation as product direction, not as an implemented contract migration. This turn authorizes direction Markdown and entry-point updates plus a private GitHub documentation commit/push only. Do not resume implementation/feature QA or external writes/deployment from this document alone. Keep current CONTRACTS.json and migrations unchanged until a scoped implementation/change plan is approved.
+
+## Preserved end-of-day pause — 2026-11-15
 
 User stopped follow-on work. Prompt0/Prompt1 bounded revalidation PASS: original43 tests, SQL14 and demo RC0; docs/verify-step0-step1/REPORT.md. All3 project agents idle/pending permission0 verified. StageB collection is PARTIAL/PAUSED, no final independent acceptance; docs/stage-b-qa/run-1/PAUSED.md preserves focus-return observation and dependent blocked row. Do not automatically resume any next-trigger below, repair, test, deploy or publish to GitHub. Explicit new user direction is required. At pause time a separate private GitHub repository was only proposed and no Git operation had run. Subsequent explicit user authorization permits ONLY private repository creation, checkpoint commit and push; docs/CHECKPOINT.md defines payload/status. Development, repair, release, deployment and further feature QA remain PAUSED.
 

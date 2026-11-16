@@ -2,6 +2,8 @@
 
 범용 SaaS 메타데이터 오퍼레이터: Diagnose → Plan → Approve → Execute & Verify → Rollback.
 
+**현재 목표 방향(2026-11-16): 현대오토에버 Salesforce CRM 개발·운영 직무에 맞춘 CRM 운영 데이터 품질·승인 실행 에이전트. 최종 제출 전 네이버웍스 연동 필수.** 이는 앞으로의 제작 기준이며 Salesforce/네이버웍스가 이미 구현됐다는 뜻은 아니다. **작업 전 [프로젝트 방향성·분석틀·직무 정합성](docs/PROJECT_DIRECTION.md)을 먼저 읽는다.** 이전 Jira/Confluence 중심 추천은 구체적인 직무 목표 확인 전 제안으로 현재는 보류한다.
+
 현재는 **개발 체크포인트**다. 프롬프트0 계약·준비 및 프롬프트1(DB·TypedDict·LangGraph·점수 계산)은 로컬 재검증을 통과했다. 이후 API·인증·영속 실행/롤백·Next.js UI·어댑터/선택적 LLM 경로를 추가했지만 **후속 Stage B 독립 QA는 사용자 지시로 PAUSED이며 전체 수락·출시 판정은 아니다**. 승인 창을 Escape로 닫은 뒤 포커스 복귀가 되지 않은 관측도 보류 중이다. 실제 SaaS·Supabase·LLM 연결/배포는 미실행이다. [현재 체크포인트·업로드 범위](docs/CHECKPOINT.md)를 먼저 확인한다.
 
 실제 FastAPI 4개 endpoint, 검증된 identity 기반 소유권/역할 범위, 영속 계획·선택 영수증·감사·sandbox 자원, 실행 전 snapshot commit, 재시작 fencing, rollback을 제공한다. LangGraph StateGraph + MemorySaver와 `executor` 노드/`tool_executor` 함수 매핑을 유지한다.

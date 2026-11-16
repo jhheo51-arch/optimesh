@@ -2,6 +2,8 @@
 
 ## Status and upload boundary
 
+**Direction update (2026-11-16):** Read `PROJECT_DIRECTION.md` before further work. The current goal is Hyundai AutoEver Salesforce CRM role alignment, with mandatory NAVER WORKS integration before final submission. This update is documentation only; it does not add either adapter, migrate contracts, resolve paused QA or validate live services. Earlier Jira/Confluence-first advice is deferred after the specific career target was supplied.
+
 This is the current source checkpoint, **not a production release and not the original Step 1-only tree**.
 
 - Prompt 0 contracts/preparation and Prompt 1 DB/TypedDict/LangGraph/health utilities: local revalidation PASS (43 focused Python tests, 14 isolated SQL runtime checks, demo partial55→60/full55→100 with no duplicate writes).
