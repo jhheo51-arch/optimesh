@@ -3,6 +3,7 @@
 Before planning or implementing in this repository, read:
 
 1. `docs/PROJECT_DIRECTION.md` — project-operations product + Salesforce extension (1+1), corrected hiring context and submission requirements. `docs/CLI_DESIGN.md` explains the proposed shared-core CLI, not implemented commands.
+   `docs/TARGET_ROLES.md` fixes the two analysis targets: the user's Hyundai AutoEver new-graduate Salesforce posting and Clovis's 2026 new-graduate Salesforce posting. The latter is closed; the exact original URL for the user's first image is still a submission prerequisite. Do not substitute the earlier experienced-role posting or merge conditions from different recruitment rounds.
 2. `docs/PROMPT2_READINESS.md` — actual pre-Prompt-2 tests, unchanged contracts, current closed/non-archived session state and the receive/reconcile gate. Readiness is not feature acceptance.
 3. `STATE.md` and `docs/CONTINUATION_PLAN.md` — actual implementation/QA status and allowed current stage.
 4. `CONTRACTS.json` — existing technical/wire/schema contracts. A strategy proposal does not silently migrate these contracts.
