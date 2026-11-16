@@ -2,7 +2,7 @@
 
 ## Status and upload boundary
 
-**Direction update (2026-11-16):** Read `PROJECT_DIRECTION.md` before further work. The current goal is Hyundai AutoEver Salesforce CRM role alignment, with mandatory NAVER WORKS integration before final submission. This update is documentation only; it does not add either adapter, migrate contracts, resolve paused QA or validate live services. Earlier Jira/Confluence-first advice is deferred after the specific career target was supplied.
+**Direction correction (2026-11-16):** Read `PROJECT_DIRECTION.md` before further work: **Jira Cloud + Confluence Cloud owner/task/document policy operations product (1) + Salesforce CRM application/career evidence (+1)**, preserving the original MeshMesh-inspired approval loop. The Salesforce-first/Jira-Confluence-deferred advice is superseded. Hyundai AutoEver is a new-graduate recruitment goal; a different experienced posting's 3-year condition does not apply. NAVER WORKS remains mandatory before submission. `CLI_DESIGN.md` proposes a thin shared-API CLI without replacing Web; current CLI has init/serve only (help RC0). This correction is documentation-only: no new adapters/business CLI, contract migration, QA repair or live validation. Implementation remains paused until Prompt 2 is received and reconciled.
 
 This is the current source checkpoint, **not a production release and not the original Step 1-only tree**.
 

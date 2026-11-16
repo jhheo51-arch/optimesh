@@ -2,7 +2,7 @@
 
 ## 현재 단계와 다음 트리거
 
-**2026-11-16 방향성 갱신:** 사용자 목표가 현대오토에버 Salesforce CRM 개발·운영 직무로 구체화됐다. 현재 제작 방향의 기준은 `docs/PROJECT_DIRECTION.md`이며 Salesforce CRM 중심·분석 프로세스/네이티브 개발 증명·최종 제출 전 NAVER WORKS 연동을 명시한다. 이전 Jira/Confluence-first 추천은 보류. 이번 허용 범위는 별도 MD와 진입점 문서의 커밋·비공개 GitHub 동기화이며 구현·외부 연결·원격 migration·배포 재개가 아니다. 기존 코드/CONTRACTS.json/마이그레이션은 변경하지 않았다. Salesforce·네이버웍스는 계획/미구현, 기존 후속 QA는 PAUSED다.
+**2026-11-16 사용자 정정 반영:** 현재 권위는 `docs/PROJECT_DIRECTION.md`다. **Jira Cloud + Confluence Cloud 본제품 + Salesforce CRM 응용의 1+1**이며 담당자·업무·문서 정책 점검과 사람의 선택 승인·검증·조건부 복원이라는 원래 MeshMesh 벤치마킹 루프를 유지한다. 직전 Salesforce-first/Jira-Confluence 보류 제안은 철회됐다. 사용자는 현대오토에버 **신입공채**를 목표로 하므로 별도 경력공고의 3년 요건을 적용하지 않는다. **NAVER WORKS는 최종 제출 전 필수.** `docs/CLI_DESIGN.md`에는 Web/API 공통 코어를 쓰는 운영 CLI를 제안했으며, 실제 `app.cli --help` RC0에서 현재 명령은 init/serve뿐임을 확인했다. 신규 서비스·업무 CLI는 미구현이다. 이번에는 방향/CLI 문서와 진입점만 갱신·비공개 GitHub 동기화한다. 코드/CONTRACTS.json/마이그레이션은 변경하지 않고 후속 QA도 PAUSED로 유지한다. **다음 트리거는 프롬프트2 수신 후 기존 구현·계약·보류 상태와의 대조이지, 이 문서만을 근거로 한 자동 구현 재개가 아니다.**
 
 ### 아래는 2026-11-15 중단 시점의 구현 상태 기록
 
