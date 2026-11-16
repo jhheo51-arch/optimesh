@@ -3,9 +3,10 @@
 Before planning or implementing in this repository, read:
 
 1. `docs/PROJECT_DIRECTION.md` — project-operations product + Salesforce extension (1+1), corrected hiring context and submission requirements. `docs/CLI_DESIGN.md` explains the proposed shared-core CLI, not implemented commands.
-2. `STATE.md` and `docs/CONTINUATION_PLAN.md` — actual implementation/QA status and allowed current stage.
-3. `CONTRACTS.json` — existing technical/wire/schema contracts. A strategy proposal does not silently migrate these contracts.
-4. `docs/CHECKPOINT.md` — source checkpoint, exclusions and known limitations.
+2. `docs/PROMPT2_READINESS.md` — actual pre-Prompt-2 tests, unchanged contracts, current closed/non-archived session state and the receive/reconcile gate. Readiness is not feature acceptance.
+3. `STATE.md` and `docs/CONTINUATION_PLAN.md` — actual implementation/QA status and allowed current stage.
+4. `CONTRACTS.json` — existing technical/wire/schema contracts. A strategy proposal does not silently migrate these contracts.
+5. `docs/CHECKPOINT.md` — source checkpoint, exclusions and known limitations.
 
 ## Direction to preserve
 
@@ -15,6 +16,7 @@ Before planning or implementing in this repository, read:
 - **NAVER WORKS integration is a user-required final-submission deliverable**, not an optional item to drop. Account/permission/live verification can be blocked; do not relabel a mock or a bot message as full service administration.
 - The Salesforce-first/Jira-Confluence-deferred advice was superseded by the user's explicit 1+1 correction. Preserve existing GitHub/Notion/Supabase code; Supabase/PostgreSQL remains the internal data platform.
 - Keep Next.js Web; a future thin CLI must share FastAPI authorization, canonical plans, human approval and audit. Current app.cli only has init/serve. CLI questions/design do not authorize new code or API/schema changes before Prompt 2 is received and reconciled.
+- The user approved the 1+1 and Web + CLI direction and requested pre-Prompt-2 preparation. Bounded existing local regression/build checks and readiness documentation are complete; implementation and combined independent QA remain paused. Do not treat a missing Prompt 2 as received or append all future integrations to its scope.
 - Python, Supabase and Redshift are not interchangeable analysis methodologies. Redshift is not an MVP prerequisite.
 
 ## Scope and evidence discipline

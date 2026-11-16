@@ -2,6 +2,8 @@
 
 ## Status and upload boundary
 
+**Pre-Prompt-2 preparation (2026-11-16):** `PROMPT2_READINESS.md` is the latest local-check/readiness summary. The user approved the 1+1 and Web + CLI direction. Bounded original Python43, SQL14, demo, current CLI help, frontend unit10/type/build all returned RC0; unchanged contracts and current closed/non-archived sessions were checked. Only documentation is synchronized, not new code/adapters or resumed independent QA. Prompt 2 has not yet been supplied.
+
 **Direction correction (2026-11-16):** Read `PROJECT_DIRECTION.md` before further work: **Jira Cloud + Confluence Cloud owner/task/document policy operations product (1) + Salesforce CRM application/career evidence (+1)**, preserving the original MeshMesh-inspired approval loop. The Salesforce-first/Jira-Confluence-deferred advice is superseded. Hyundai AutoEver is a new-graduate recruitment goal; a different experienced posting's 3-year condition does not apply. NAVER WORKS remains mandatory before submission. `CLI_DESIGN.md` proposes a thin shared-API CLI without replacing Web; current CLI has init/serve only (help RC0). This correction is documentation-only: no new adapters/business CLI, contract migration, QA repair or live validation. Implementation remains paused until Prompt 2 is received and reconciled.
 
 This is the current source checkpoint, **not a production release and not the original Step 1-only tree**.

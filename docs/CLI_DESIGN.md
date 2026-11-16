@@ -2,8 +2,8 @@
 
 - 결정일: 2026-11-16 (KST)
 - 제품 방향의 권위: [PROJECT_DIRECTION.md](PROJECT_DIRECTION.md).
-- 상태: **설계 제안이다. 아래 `optimesh scan/plan/approve/rollback`은 아직 구현·설치된 명령이 아니다.**
-- 이번 작업은 문서 정정/저장과 기존 help 실행 확인뿐이다. 프롬프트2 수신 전 구현·라이브 변경·배포를 재개하지 않는다.
+- 상태: **Web + 얇은 CLI는 2026-11-16 사용자 승인 방향이다. 아래 명령 UX는 설계이며 `optimesh scan/plan/approve/rollback`은 아직 구현·설치된 명령이 아니다.**
+- 최신 사전 점검은 [PROMPT2_READINESS.md](PROMPT2_READINESS.md). 기존 help·회귀·빌드는 실제 실행했으나 프롬프트2 수신 전 신규 구현·라이브 변경·배포를 재개하지 않는다.
 
 ## 1. CLI가 무엇인가
 
@@ -50,7 +50,7 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m app.cli --help
 
 ## 4. 채택 판단: 웹을 버리지 않고 두 번째 입구로 추가
 
-**추천: Web + 얇은 CLI + 동일 API/통제 코어. CLI-only 전환이나 별도 에이전트 재개발은 하지 않는다.**
+**사용자 승인 방향: Web + 얇은 CLI + 동일 API/통제 코어. CLI-only 전환이나 별도 에이전트 재개발은 하지 않는다.**
 
 ```text
 Next.js Web ─┐
@@ -122,7 +122,7 @@ optimesh rollback "<plan-uuid>"
 
 ## 7. 프롬프트2와의 관계
 
-1. **지금**: 제품의 1+1 방향과 CLI 원칙을 문서로 보존. 현재 help 확인만 수행.
+1. **지금**: 제품의 1+1·Web + CLI 방향을 사용자 승인 기준으로 보존. 기존 help와 로컬 회귀/빌드 점검 완료, 상세는 PROMPT2_READINESS.md. 신규 업무 CLI는 미구현.
 2. **프롬프트2 수신 시**: 실제 요구사항을 기존 구현·보류 QA와 대조. 원래 프롬프트2에 없는 CLI와 4개 신규 어댑터를 자동으로 전부 범위에 넣지 않는다.
 3. **공통 API/권한 경계가 안정된 후**: 작은 scan/plan CLI부터 구현·실행 검증. 웹 승인 흐름은 유지.
 4. **그 다음**: 원본 plan 재확인 경로와 통제를 검증하고 CLI approve/rollback을 별도 gate로 추가.
