@@ -2,7 +2,15 @@
 
 ## 현재 단계와 다음 트리거
 
-**최신: 프롬프트3 / Step3 frontend LOCAL PASS(2026-11-17).** 3단 UI·멀티SaaS/위험도/JSON Diff·부분 승인·화면 내 Reject·서버 검증 Mock 역할 전환·관찰 메타데이터/서버 감사·수동 롤백을 구현했다. candidate1 독립 FAIL3건과 원문을 보존한 채 원래 FE owner가3제품파일만 한정 수리했고, 부모 고정 candidate2 120파일/tree `e75cbf1dc42add35d1421517d47abc116978c5abc1bd41f0d2f02577364b7d04`를 독립 재수락했다. 프런트35/type/build·backend447/SQL14 회귀, 원래 독립5·신규49·canonical browser36 PASS는 각각의 근거이며 합산 고유 총계가 아니다. 실제 PM55→60→55 / DEV55→95→55 / ADMIN55→100→55, 확정 부분 실행55→60→명시적 UI복구55와 실제 DB/감사를 대조했다. 최신 권위는 `docs/step3/ACCEPTANCE.md`, `QA_RECHECK.md`, `STATIC_REVIEW_C2.md`다.
+**최신: 프롬프트4 / Step4 LOCAL PASS(2026-11-17).** `backend/tests/test_governance_scenarios.py`에 정확히5개 BA 기준선을 추가하고 포트폴리오 README를 작성했다. 생산자/부모/독립 focused5 모두 PASS, 부모/생산자 full452·SQL14 PASS이며 중복 실행 수는 합산하지 않는다. 실제 DB의 case별 점수100/80/55/55/55, 감사5/3/0/10/0을 대조했다. 실제 checkbox3개 선택 및 Reject→명시적 feedback→새 PENDING2 브라우저 보완2개도 검토했다. 독립판정은 `docs/step4/QA_REPORT.md`, 최종권위는 `docs/step4/ACCEPTANCE.md`다.
+
+README QuickStart는 현재 CSP와 충돌한 dev 대신 기존 production build/start와 명시적 loopback opt-in을 사용한다. 보안정책은 바꾸지 않았다. favicon404는 비차단 누락으로 분류했고 parent browser2/3의 부가 assertion RC1은 그대로 보존한다. Prepared dependencies 환경 검증이지 clean install/live/배포 수락이 아니다. 기존4POST·권한·계약·DDL·locks·production code·원래 테스트는 불변이다. 화면Reject/PENDING·규칙feedback/observed metadata 경계를 유지한다.
+
+현재 후속은 정제 test/README/문서의 기존 PRIVATE/main 체크포인트 감사·동기화·원격확인 후 새 사용자 지시 대기다. 전체제품/옛StageB PARTIAL/PAUSED 및 외부연결/배포/로드맵 미검증을 해제하지 않는다. AGENTS의 과거 최종편집 차단도 재시도하지 않았다.
+
+### Step3 마감 시점 역사 기록
+
+**이전: 프롬프트3 / Step3 frontend LOCAL PASS(2026-11-17).** 3단 UI·멀티SaaS/위험도/JSON Diff·부분 승인·화면 내 Reject·서버 검증 Mock 역할 전환·관찰 메타데이터/서버 감사·수동 롤백을 구현했다. candidate1 독립 FAIL3건과 원문을 보존한 채 원래 FE owner가3제품파일만 한정 수리했고, 부모 고정 candidate2 120파일/tree `e75cbf1dc42add35d1421517d47abc116978c5abc1bd41f0d2f02577364b7d04`를 독립 재수락했다. 프런트35/type/build·backend447/SQL14 회귀, 원래 독립5·신규49·canonical browser36 PASS는 각각의 근거이며 합산 고유 총계가 아니다. 실제 PM55→60→55 / DEV55→95→55 / ADMIN55→100→55, 확정 부분 실행55→60→명시적 UI복구55와 실제 DB/감사를 대조했다. 최신 권위는 `docs/step3/ACCEPTANCE.md`, `QA_RECHECK.md`, `STATIC_REVIEW_C2.md`다.
 
 현재는 검토 소스·정제 문서의 PRIVATE/main 체크포인트 감사·동기화·원격SHA 확인 후 새 지시를 기다린다. 배포/실제 SaaS·Auth/JWKS/TLS/live LLM/운영 다중세션은 미실행이다. Reject=화면 검토 거절/서버 PENDING, 메타데이터=관찰 범위, 감사=현재 컨텍스트 read-only/응답 기반이며 push/전역 불변성을 주장하지 않는다. 기존4POST·권한 범위·GH-02 삭제/복원 차단은 유지했다. 전체제품·옛 StageB는 PARTIAL/PAUSED이고 다음 로드맵 구현을 자동 시작하지 않는다. AGENTS 최종상태 수정의 과거 차단은 재시도하지 않았다.
 
