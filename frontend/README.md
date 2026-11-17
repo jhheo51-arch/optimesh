@@ -1,5 +1,7 @@
 # OptiMesh frontend
 
+현재 Step3 UI와 제작 검증은 [Step3 SETUP](../docs/step3/producer/SETUP.md), [REPORT](../docs/step3/producer/REPORT.md)를 따릅니다. **Mock Sandbox toggle → Quick Scan → 계획 → 역할별 선택 승인 → 확인 후 롤백**이며, 헤더 역할 전환은 명시적 로컬 demo에만 제공됩니다. Reject는 화면 검토 거절이고 서버 계획은 PENDING을 유지합니다. 아래 기존 실행환경 설명은 유지하되 StageB 검증 스크립트는 그 역사적 gate용이며 Step3 수락으로 재실행하지 않습니다.
+
 실제 Next.js App Router / TypeScript / Tailwind 4 워크벤치입니다. 공식 shadcn `new-york` registry의 Button, Checkbox, Dialog, Badge, Card 소스를 `src/components/ui/`에 포함하고 실제 화면에서 사용합니다. 로컬 화면에는 **Sandbox / 규칙 기반 / 실제 SaaS 미연결**을 명시합니다.
 
 ## 설치 및 시작

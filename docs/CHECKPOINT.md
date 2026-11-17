@@ -1,6 +1,12 @@
-# OptiMesh development checkpoint — 2026-11-16
+# OptiMesh development checkpoint — 2026-11-17
 
-## Status and upload boundary
+## Latest bounded acceptance
+
+**Current: Step3 frontend LOCAL PASS (2026-11-17)** in addition to accepted Step2 backend. Three-panel dashboard, multi-SaaS/risk JSON Diff, partial approval, local-only Reject, server-verified Mock role switching, observed metadata/current-context server audit and guarded manual rollback were implemented. Candidate1 FAIL3 defects were retained and repaired by the original FE owner; candidate2 source120 and independent static/full local gates passed. Frontend35/type/build, backend447/SQL14 replay, original independent5, new49 and canonical browser36 are separate evidence groups, not a combined unique total. Real PM60/DEV95/ADMIN100 and exact55 restorations plus partial60→guarded UI rollback55 were checked. See [Step3 acceptance](step3/ACCEPTANCE.md), [independent recheck](step3/QA_RECHECK.md) and [preserved initial FAIL](step3/QA_REPORT.md).
+
+This remains PRIVATE source-checkpoint synchronization, not release/deployment/live-provider acceptance. Real SaaS/Auth/JWKS/TLS/live LLM/production multisession remain unexecuted; whole product and old StageB remain PARTIAL/PAUSED. Natural request input is rule-based locally; no true push/global inventory/audit immutability/durable Reject is claimed. Original backend4POST, role scopes and GH-02 deletion/restoration ban are unchanged. New Prompt3 independently authorized only this frontend/local acceptance scope, not roadmap-wide implementation. AGENTS final-state editing was not retried after its earlier approval timeout. Current README/STATE/Step3 acceptance are authoritative. After the reviewed private checkpoint and remote verification, wait for new instruction.
+
+## Prior Step2 status and upload boundary (historical)
 
 **Current: Step2 backend LOCAL PASS (2026-11-16).** Prompt2 was received and reconciled; adapter ABC/five methods, real GitHub REST GH-01, diagnostic-only GH-02, token-free-SaaS Mock55→100→55 and compatible four-route packaging are implemented. User explicitly chose no branch deletion/restoration. Candidate1's pagination FAIL is preserved; bounded repair and candidate2 independent recheck passed. Existing275, producerStep2 172, unchanged independent51, extra independent security10, isolated SQL14 and actual parent HTTP9 workflows passed, with source74-file hashes checked. Frontend unit10/type passed; old combined browser QA was not resumed. Read [current acceptance](step2/ACCEPTANCE.md) and [independent recheck](step2/QA_RECHECK.md). `PROMPT2_READINESS.md` is historical readiness, not a still-missing prompt.
 
