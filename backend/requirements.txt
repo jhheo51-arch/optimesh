@@ -1,0 +1,2 @@
+# Single pinned dependency source; do not maintain a second version list.
+-r requirements.lock

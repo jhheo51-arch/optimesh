@@ -5,17 +5,19 @@ import {createHmac,timingSafeEqual,randomBytes} from 'node:crypto';
 import {z} from 'zod';
 import {Fault,appOrigin,checkOrigin,backendPath} from './security';
 import {Role,Scan,Plan,ApiError,type SessionView} from './contracts';
+import {checkSessionKey,sealSession,unsealSession} from './session-cookie';
 type Session=SessionView & {token:string};
 const state=globalThis as typeof globalThis & {optimeshSessions?:Map<string,Session>;optimeshLogins?:number[]};
 export const sessions=state.optimeshSessions??=new Map<string,Session>();
 export function publicSession(s:Session):SessionView {return {user:s.user,role:s.role,mode:s.mode,workspaces:s.workspaces,expires:s.expires};}
-export function getSession(id:string) {const s=sessions.get(id); if(s && s.expires>Date.now()) return s; sessions.delete(id);}
+export function getSession(id:string) {if(id.startsWith('p1_'))return unsealSession(id);const s=sessions.get(id); if(s && s.expires>Date.now()) return s; sessions.delete(id);}
+function registeredConnections(s?:Session){if(!s||s.mode==='local')return [];const list=z.array(z.object({owner_id:z.uuid(),workspace_id:z.uuid(),provider:z.enum(['github','supabase','notion']),label:z.string().min(1).max(80)}).strict()).max(500).parse(JSON.parse(process.env.OPTIMESH_REGISTERED_CONNECTIONS||'[]'));return list.filter(c=>c.owner_id===s.user).map(({owner_id,...c})=>c);}
 function sessionId(r:Request) {return /(?:^|;\s*)optimesh_session=([A-Za-z0-9_-]+)/.exec(r.headers.get('cookie')||'')?.[1]||'';}
 function localMode() {return process.env.OPTIMESH_LOCAL_DEMO==='1';}
 function backendBase() {const raw=process.env.OPTIMESH_BACKEND_URL;if(!raw) throw new Fault(503,'backend_unconfigured');const u=new URL(raw);if(u.username||u.password||u.search||u.hash||u.pathname!=='/') throw new Fault(503,'setup_required'); if(localMode()){if(u.protocol!=='http:'||u.hostname!=='127.0.0.1') throw new Fault(503,'setup_required');}else if(u.protocol!=='https:') throw new Fault(503,'setup_required');return u.origin;}
 function localAllowed() {const u=appOrigin(); if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||process.env.NODE_ENV==='production'&&process.env.OPTIMESH_ALLOW_LOCAL_PRODUCTION_BUILD!=='1') throw new Fault(403,'local_loopback_required');backendBase();}
 function supabaseConfig() {const raw=process.env.OPTIMESH_SUPABASE_URL,key=process.env.OPTIMESH_SUPABASE_PUBLISHABLE_KEY;if(!raw||!key) throw new Fault(503,'supabase_unconfigured');const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/'||u.search||u.hash) throw new Fault(503,'setup_required');return {url:u.origin,key};}
-function configured() {try{appOrigin();backendBase(); if(localMode()){localAllowed();if(!process.env.OPTIMESH_LOCAL_DATA_DIR) return false;}else{supabaseConfig();if(appOrigin().protocol!=='https:')return false;}return true;}catch{return false;}}
+function configured() {try{appOrigin();backendBase(); if(localMode()){localAllowed();if(!process.env.OPTIMESH_LOCAL_DATA_DIR) return false;}else{supabaseConfig();checkSessionKey();if(appOrigin().protocol!=='https:')return false;}return true;}catch{return false;}}
 function reply(body:unknown,status=200,headers:Record<string,string>={}) {return Response.json(body,{status,headers:{'Cache-Control':'no-store',...headers}});}
 function cookie(id:string,seconds:number) {return `optimesh_session=${id}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${seconds}${appOrigin().protocol==='https:'?'; Secure':''}`;}
 async function body(r:Request) {if(!r.headers.get('content-type')?.startsWith('application/json'))throw new Fault(415,'json_required');const reader=r.body?.getReader();if(!reader) throw new Fault(422,'invalid_request');let bytes=0,text='';const decoder=new TextDecoder();while(true){const {value,done}=await reader.read();if(done)break;bytes+=value.length;if(bytes>32768){await reader.cancel();throw new Fault(413,'request_too_large');}text+=decoder.decode(value,{stream:true});}return JSON.parse(text+decoder.decode());}
@@ -33,7 +35,7 @@ async function localSession(role?:SessionView['role']):Promise<Session> {localAl
   return {token:raw+'.'+createHmac('sha256',secret).update(raw).digest('base64url'),user:entry.user_id,role,mode:'local',workspaces:[entry.workspace_id],expires:expires*1000};
  }
  return {token,user:entry.user_id,role:entry.role,mode:'local',workspaces:[entry.workspace_id],expires:Math.min(claims.exp*1000,Date.now()+3600000)};}
-async function login(r:Request):Promise<Session> {const b=await body(r);if(localMode()){z.object({mode:z.literal('local')}).strict().parse(b);return localSession();}const {email,password}=z.object({email:z.email().max(320),password:z.string().min(1).max(1024)}).strict().parse(b);if(appOrigin().protocol!=='https:')throw new Fault(503,'https_required');backendBase();const cfg=supabaseConfig();
+async function login(r:Request):Promise<Session> {const b=await body(r);if(localMode()){z.object({mode:z.literal('local')}).strict().parse(b);return localSession();}const {email,password}=z.object({email:z.email().max(320),password:z.string().min(1).max(1024)}).strict().parse(b);checkSessionKey();if(appOrigin().protocol!=='https:')throw new Fault(503,'https_required');backendBase();const cfg=supabaseConfig();
  const resp=await boundedFetch(cfg.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:cfg.key,'Content-Type':'application/json'},body:JSON.stringify({email,password})});if(!resp.ok)throw new Fault(401,'login_failed');const data=await resp.json();if(typeof data.access_token!=='string')throw new Fault(401,'login_failed');
  const userResp=await boundedFetch(cfg.url+'/auth/v1/user',{headers:{apikey:cfg.key,Authorization:'Bearer '+data.access_token}});if(!userResp.ok)throw new Fault(401,'login_failed');const user=await userResp.json();const role=Role.parse(user.app_metadata?.optimesh_role),id=z.uuid().parse(user.id);const claims=JSON.parse(Buffer.from(data.access_token.split('.')[1],'base64url').toString());const exp=z.number().parse(claims.exp)*1000;if(exp<=Date.now())throw new Fault(401,'login_required');return {token:data.access_token,user:id,role,mode:'supabase',workspaces:[],expires:Math.min(exp,Date.now()+3600000)}; // Refresh token intentionally discarded; expiry requires sign-in.
 }
@@ -42,7 +44,7 @@ export async function handle(r:Request,kind:string):Promise<Response> {try{
  if(r.method!=='GET'){checkOrigin(r);if(r.headers.get('x-optimesh')!=='1')throw new Fault(403,'csrf_required');}
  const id=sessionId(r),s=getSession(id);
  if(kind==='session'){
-  if(r.method==='GET')return reply({configured:configured(),mode:localMode()?'local':'supabase',session:s?publicSession(s):null});
+  if(r.method==='GET')return reply({configured:configured(),mode:localMode()?'local':'supabase',session:s?publicSession(s):null,connections:registeredConnections(s)});
   if(r.method==='PATCH'){
    if(!s)throw new Fault(401,'login_required');
    if(!localMode()||s.mode!=='local')throw new Fault(403,'production_role_locked');
@@ -52,7 +54,7 @@ export async function handle(r:Request,kind:string):Promise<Response> {try{
    return reply({session:publicSession(next)},200,{'Set-Cookie':cookie(newId,Math.max(1,Math.floor((next.expires-Date.now())/1000)))});
   }
   if(r.method==='DELETE'){sessions.delete(id);return reply({ok:true},200,{'Set-Cookie':cookie('',0)});}
-  if(r.method==='POST'){const now=Date.now();state.optimeshLogins=(state.optimeshLogins||[]).filter(t=>now-t<60000);if(state.optimeshLogins.length>=20)throw new Fault(429,'login_rate_limited');state.optimeshLogins.push(now);const next=await login(r);sessions.delete(id);for(const [k,v] of sessions)if(v.expires<=now)sessions.delete(k);if(sessions.size>=1000)throw new Fault(503,'session_capacity');const newId=randomBytes(32).toString('base64url');sessions.set(newId,next);return reply({session:publicSession(next)},200,{'Set-Cookie':cookie(newId,Math.max(1,Math.floor((next.expires-Date.now())/1000)))});}
+  if(r.method==='POST'){const now=Date.now();state.optimeshLogins=(state.optimeshLogins||[]).filter(t=>now-t<60000);if(state.optimeshLogins.length>=20)throw new Fault(429,'login_rate_limited');state.optimeshLogins.push(now);const next=await login(r);sessions.delete(id);for(const [k,v] of sessions)if(v.expires<=now)sessions.delete(k);if(sessions.size>=1000)throw new Fault(503,'session_capacity');let newId:string;if(next.mode==='supabase'){next.expires=Math.min(next.expires,Date.now()+600000);newId=sealSession(next);}else{newId=randomBytes(32).toString('base64url');sessions.set(newId,next);}return reply({session:publicSession(next),connections:registeredConnections(next)},200,{'Set-Cookie':cookie(newId,Math.max(1,Math.floor((next.expires-Date.now())/1000)))});}
   throw new Fault(405,'method_not_allowed');
  }
  if(r.method!=='POST')throw new Fault(405,'method_not_allowed');if(!s)throw new Fault(401,'login_required'); if(s.mode==='local')localAllowed();

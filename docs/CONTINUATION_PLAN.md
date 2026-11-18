@@ -2,7 +2,11 @@
 
 Authority: TED (parent orchestrator). User authorized remaining scope after Step 1. Existing owner 7a1ba1e7-c1f3-4c86-b8ac-bc84a7137f88; workspace wks_e619415517da936f; local daemon 127.0.0.1:6768; root /home/jhheo51/projects/optimesh.
 
-## Current stage: Step4 LOCAL PASS; private checkpoint, then await explicit next task
+## 현재 단계: 프롬프트 5 로컬 구현과 배포 준비 패키지 검증
+
+2026-11-18에 기존 계약을 유지하고 서버에 미리 설정한 연결만 쓰는 사용자 결정을 반영했다. 랜딩, 가정 ROI, dashboard 이동, 브라우저 모의 데모와 등록 연결 선택 UI, 운영 암호화 쿠키와 배포 파일을 추가했다. Backend457/frontend39/type/build/SQL14와 실제 브라우저 모의 흐름을 검증했다. `step5/ACCEPTANCE.md`, 루트 `DEPLOYMENT.md`, `STATE.md`가 최신 범위다. 실제 SaaS/Auth/TLS, Docker 이미지와 클라우드 배포는 미검증이다. 사용자 검토와 후속 지시를 기다리며 roadmap이나 원격 쓰기를 자동 시작하지 않는다.
+
+## Prior Step4 LOCAL PASS (historical)
 
 User explicitly requested five BA baseline scenarios and a portfolio README. New governance test has exactly5 meaningful API scenarios; producer/parent/independent focused5 pass, full452/SQL14 parent+producer pass. Native checkbox3 and local Reject/explicit feedback/new PENDING were verified separately in2 UI case IDs; API-only Python is not misrepresented as browser input. Root README now uses tested prepared-dependency production build/start with loopback opt-in, preserves rule/no-live/observed audit limits, and reports exact results. Current authority: `step4/ACCEPTANCE.md`, `QA_REPORT.md`. Missing favicon404 remains nonblocking and parent browser2/3 raw auxiliary RC1 are retained. No product-source/contracts/DDL/deps/locks/original-test change. Whole-product/old StageB remain PARTIAL/PAUSED. Current action is final doc/payload review, scoped existing PRIVATE/main checkpoint sync and remote SHA verification, then stop and await new user instruction; no automatic roadmap/old-QA/deployment phase.
 

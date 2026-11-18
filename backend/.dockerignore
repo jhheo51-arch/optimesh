@@ -1,0 +1,13 @@
+*
+!app/
+!app/**
+!requirements.txt
+!requirements.lock
+app/**/__pycache__/
+app/**/*.pyc
+**/.env*
+**/*.key
+**/*.jwt
+**/*.pem
+**/*.db*
+**/*.sqlite*

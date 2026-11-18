@@ -2,7 +2,13 @@
 
 ## 현재 단계와 다음 트리거
 
-**최신: 프롬프트4 / Step4 LOCAL PASS(2026-11-17).** `backend/tests/test_governance_scenarios.py`에 정확히5개 BA 기준선을 추가하고 포트폴리오 README를 작성했다. 생산자/부모/독립 focused5 모두 PASS, 부모/생산자 full452·SQL14 PASS이며 중복 실행 수는 합산하지 않는다. 실제 DB의 case별 점수100/80/55/55/55, 감사5/3/0/10/0을 대조했다. 실제 checkbox3개 선택 및 Reject→명시적 feedback→새 PENDING2 브라우저 보완2개도 검토했다. 독립판정은 `docs/step4/QA_REPORT.md`, 최종권위는 `docs/step4/ACCEPTANCE.md`다.
+**최신: 프롬프트 5 로컬 구현과 배포 준비 패키지 검증(2026-11-18).** 랜딩, 사용자 가정 ROI, `/dashboard` 분리, 서버와 분리된 공개 브라우저 모의 데모, 서버 등록 연결 선택 모달, 암호화 운영 세션 쿠키와 Docker/Vercel 배포 파일을 추가했다. 사용자는 기존 계약 유지와 서버 사전 등록 연결을 선택했다. 브라우저 PAT/Service Key 수집, OAuth, 새 연결 API, mock_mode 필드는 추가하지 않았다. 기존 4POST, 원본 계약과 migration은 불변이다.
+
+Windows의 실제 결과는 backend457, frontend39, 타입/production build, SQL14 통과다. 최종 브라우저 모의55/100/55, 감사5/10, 업무API0, 새로고침55/감사0, PM HIGH 차단, 설정 모달 Escape 초점 복귀와375px 가로 넘침 없음을 확인했다. 실제 SaaS/운영 Auth/TLS/배포 검증이 아니며 Docker CLI도 없어 이미지 빌드는 미검증이다. 현재 근거는 `docs/step5/ACCEPTANCE.md`, 운영 설정은 `DEPLOYMENT.md`다. 다음은 사용자 검토와 명시적 후속 지시이며 자동 공개 배포나 실계정 쓰기를 시작하지 않는다. 과거 StageB와 roadmap 한계는 유지한다. Hermes/WSL은 사용하지 않았다.
+
+## Step4 마감 시점 역사 기록
+
+**이전: 프롬프트4 / Step4 LOCAL PASS(2026-11-17).** `backend/tests/test_governance_scenarios.py`에 정확히5개 BA 기준선을 추가하고 포트폴리오 README를 작성했다. 생산자/부모/독립 focused5 모두 PASS, 부모/생산자 full452·SQL14 PASS이며 중복 실행 수는 합산하지 않는다. 실제 DB의 case별 점수100/80/55/55/55, 감사5/3/0/10/0을 대조했다. 실제 checkbox3개 선택 및 Reject→명시적 feedback→새 PENDING2 브라우저 보완2개도 검토했다. 독립판정은 `docs/step4/QA_REPORT.md`, 최종권위는 `docs/step4/ACCEPTANCE.md`다.
 
 README QuickStart는 현재 CSP와 충돌한 dev 대신 기존 production build/start와 명시적 loopback opt-in을 사용한다. 보안정책은 바꾸지 않았다. favicon404는 비차단 누락으로 분류했고 parent browser2/3의 부가 assertion RC1은 그대로 보존한다. Prepared dependencies 환경 검증이지 clean install/live/배포 수락이 아니다. 기존4POST·권한·계약·DDL·locks·production code·원래 테스트는 불변이다. 화면Reject/PENDING·규칙feedback/observed metadata 경계를 유지한다.
 

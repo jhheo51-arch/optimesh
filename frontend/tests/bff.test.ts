@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {createServer} from 'node:http';import {mkdtemp,writeFile} from 'node:fs/promises';import {join} from 'node:path';import {createHmac} from 'node:crypto';import {handle,sessions} from '../src/lib/server';
 import {tmpdir} from 'node:os';
+import {getSession} from '../src/lib/server';
 const origin='http://127.0.0.1:3100',wid='11111111-1111-4111-8111-111111111111',uid='22222222-2222-4222-8222-222222222222';
 const req=(kind:string,b:unknown,extra:Record<string,string>={})=>new Request(origin+'/api/'+kind,{method:'POST',headers:{host:'127.0.0.1:3100',origin,'x-optimesh':'1','content-type':'application/json',...extra},body:JSON.stringify(b)});
 test('local real HTTP BFF: session derives fixed identity; body cannot grant role; only four paths; token never returned',async()=>{
@@ -35,6 +36,7 @@ test('malformed successful upstream write is uncertain 503, never a safe validat
 });
 
 test('Supabase protocol double: verified server metadata role, Secure opaque cookie, expiry forces sign-in',async()=>{
+ process.env.OPTIMESH_SESSION_KEY='a'.repeat(64);
  process.env.OPTIMESH_APP_ORIGIN='https://console.example.test';process.env.OPTIMESH_LOCAL_DEMO='0';process.env.OPTIMESH_BACKEND_URL='https://backend.example.test';process.env.OPTIMESH_SUPABASE_URL='https://project.supabase.co';process.env.OPTIMESH_SUPABASE_PUBLISHABLE_KEY='test-public-key';
  const original=globalThis.fetch;const calls:string[]=[];
  const access='header.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+600})).toString('base64url')+'.test-signature';
@@ -43,7 +45,9 @@ test('Supabase protocol double: verified server metadata role, Secure opaque coo
  const response=await handle(new Request('https://console.example.test/api/session',{method:'POST',headers:{host:'console.example.test',origin:'https://console.example.test','x-optimesh':'1','content-type':'application/json'},body:JSON.stringify({email:'unit@example.test',password:'unit-only-placeholder'})}),'session');
  assert.equal(response.status,200);const result=await response.json();assert.equal(result.session.role,'DEV');assert.deepEqual(result.session.workspaces,[]);assert.ok(!JSON.stringify(result).includes(access));assert.ok(!JSON.stringify(result).includes('DISCARD_REFRESH_SENTINEL'));const setCookie=response.headers.get('set-cookie')||'';assert.match(setCookie,/; Secure/);assert.ok(!setCookie.includes(access));
  assert.deepEqual(calls,['https://project.supabase.co/auth/v1/token?grant_type=password','https://project.supabase.co/auth/v1/user']);
- const sessionEntry=[...sessions.values()][0];assert.ok(sessionEntry);assert.ok(!JSON.stringify(sessionEntry).includes('DISCARD_REFRESH_SENTINEL'));sessionEntry.expires=0;
+ const sessionEntry=getSession(setCookie.split(';')[0].split('=')[1]);assert.ok(sessionEntry);assert.ok(!JSON.stringify(sessionEntry).includes('DISCARD_REFRESH_SENTINEL'));const originalNow=Date.now;Date.now=()=>originalNow()+601000;
+ try{
  const expired=await handle(new Request('https://console.example.test/api/business/scan',{method:'POST',headers:{host:'console.example.test',origin:'https://console.example.test','x-optimesh':'1','content-type':'application/json',cookie:setCookie.split(';')[0]},body:JSON.stringify({workspace_id:wid})}),'scan');assert.equal(expired.status,401);assert.equal(calls.length,2);
- }finally{globalThis.fetch=original;sessions.clear();}
+ }finally{Date.now=originalNow;}
+ }finally{globalThis.fetch=original;sessions.clear();delete process.env.OPTIMESH_SESSION_KEY;}
 });
