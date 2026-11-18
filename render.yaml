@@ -1,0 +1,32 @@
+# Render discovers Blueprints at the repository root.
+services:
+  - type: web
+    name: optimesh-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /openapi.json
+    autoDeployTrigger: "off"
+    envVars:
+      - key: OPTIMESH_AUTH_MODE
+        value: supabase
+      - key: OPTIMESH_PLANNER_MODE
+        value: rule
+      - key: OPTIMESH_DB_SSLROOTCERT
+        value: system
+      - key: OPTIMESH_JWT_AUDIENCE
+        value: authenticated
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: OPTIMESH_GRACEFUL_TIMEOUT
+        value: "30"
+      - key: OPTIMESH_DATABASE_URL
+        sync: false
+      - key: OPTIMESH_JWT_ISSUER
+        sync: false
+      - key: OPTIMESH_JWKS_URL
+        sync: false
+      - key: OPTIMESH_CONNECTION_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false

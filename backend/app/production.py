@@ -15,6 +15,12 @@ def main():
     port = int(os.environ.get('PORT', '8000'))
     if not 1 <= port <= 65535:
         raise ValueError('Invalid PORT')
+    workers = int(os.environ.get('WEB_CONCURRENCY', '1'))
+    shutdown = int(os.environ.get('OPTIMESH_GRACEFUL_TIMEOUT', '30'))
+    if workers < 1 or shutdown < 1:
+        raise ValueError('Worker count and graceful timeout must be positive integers')
+    from .cors import frontend_origin
+    frontend_origin()  # Fail before opening a listener if CORS is misconfigured.
     # Cloud secret managers can provide the stable encryption key without baking
     # it into the image. A private temporary file keeps the existing vault contract.
     secret = os.environ.pop('OPTIMESH_CONNECTION_KEY', None)
@@ -29,7 +35,8 @@ def main():
             write_private_bytes(path, secret.encode())
             os.environ['OPTIMESH_CONNECTION_KEY_FILE'] = str(path)
         uvicorn.run('app.api:create_app', factory=True, host='0.0.0.0', port=port,
-                    proxy_headers=False, access_log=False)
+                    workers=workers, timeout_graceful_shutdown=shutdown,
+                    proxy_headers=False, access_log=False, server_header=False)
 
 
 if __name__ == '__main__':

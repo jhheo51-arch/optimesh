@@ -1,6 +1,10 @@
 # OptiMesh development checkpoint — 2026-11-17
 
-## 최신 한정 구현: 프롬프트 5, 2026-11-18
+## 최신 한정 구현: 프롬프트 6, 2026-11-18
+
+기존 배포 자산을 유지하고 루트 Render Blueprint, backend Railway config, 정확한 HTTPS FRONTEND_URL CORS, 운영 worker/종료 대기 옵션과 DEVOPS.md를 추가했다. Backend461/SQL14 통과, 원본 계약/DDL과 프런트 불변. 실제 Docker/호스팅/계정 연결과 원격 schema 승인은 미검증이다. 최신 근거는 `step6/ACCEPTANCE.md`, 최초 구축은 루트 `DEVOPS.md`다. 계정과 비밀 준비 후 Preview에서 인증/소유권/실제 읽기 진단을 수락하기 전 라이브 완료로 표시하지 않는다.
+
+## 이전 한정 구현: 프롬프트 5, 2026-11-18
 
 랜딩, 사용자 가정 ROI와 공개 브라우저 모의 데모, `/dashboard` 이동, 서버 등록 연결 선택 UI와 운영 암호화 쿠키를 구현했다. Dockerfile/requirements, Vercel 설정과 DEPLOYMENT 가이드를 추가했다. 사용자가 기존 계약 유지를 선택해 브라우저 PAT/Service Key 입력, OAuth, 새 연결 API와 mock_mode 필드는 추가하지 않았다. Backend457/frontend39/type/build/SQL14 및 실제 브라우저 모의55/100/55를 확인했다. 실제 SaaS와 클라우드, Docker 이미지 실행은 미검증이며 배포 완료가 아니다. 최신 근거는 `step5/ACCEPTANCE.md`와 루트 `DEPLOYMENT.md`다. 기존 계약/DDL과 과거 원문은 보존한다. 원시 화면과 임시 자료는 ignored 경로에만 둔다.
 

@@ -2,7 +2,11 @@
 
 Authority: TED (parent orchestrator). User authorized remaining scope after Step 1. Existing owner 7a1ba1e7-c1f3-4c86-b8ac-bc84a7137f88; workspace wks_e619415517da936f; local daemon 127.0.0.1:6768; root /home/jhheo51/projects/optimesh.
 
-## 현재 단계: 프롬프트 5 로컬 구현과 배포 준비 패키지 검증
+## 현재 단계: 프롬프트 6 배포 구성의 로컬 검증
+
+Render/Railway 선언 파일, 선택적 FRONTEND_URL 정확한 HTTPS CORS, 운영 worker/종료 대기 설정과 DEVOPS.md를 추가했다. 기존 Docker와 인증 BFF/Vercel 설정을 재사용했다. Backend461/SQL14 통과이며 프런트와 원본 API/DDL 계약을 유지했다. `step6/ACCEPTANCE.md`, 루트 `DEVOPS.md`, `STATE.md`가 최신 범위다. 실제 Docker/클라우드/계정/도메인은 미검증이다. 다음은 사용자 검토와 계정 준비 후 첫 Preview의 실제 읽기 수락이며 자동 roadmap 확장과 원격 쓰기는 시작하지 않는다.
+
+## 이전 단계: 프롬프트 5 로컬 구현과 배포 준비 패키지 검증
 
 2026-11-18에 기존 계약을 유지하고 서버에 미리 설정한 연결만 쓰는 사용자 결정을 반영했다. 랜딩, 가정 ROI, dashboard 이동, 브라우저 모의 데모와 등록 연결 선택 UI, 운영 암호화 쿠키와 배포 파일을 추가했다. Backend457/frontend39/type/build/SQL14와 실제 브라우저 모의 흐름을 검증했다. `step5/ACCEPTANCE.md`, 루트 `DEPLOYMENT.md`, `STATE.md`가 최신 범위다. 실제 SaaS/Auth/TLS, Docker 이미지와 클라우드 배포는 미검증이다. 사용자 검토와 후속 지시를 기다리며 roadmap이나 원격 쓰기를 자동 시작하지 않는다.
 

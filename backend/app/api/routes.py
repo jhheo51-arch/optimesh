@@ -10,6 +10,7 @@ from ..auth import Identity, Settings, Verifier
 from ..durable import DomainError
 from ..integration import IntegratedStore as Store
 from ..service import Service
+from ..cors import configure_cors
 
 Role=Literal['PM','DEV','ADMIN']
 Status=Literal['PENDING','APPROVED','REJECTED','EXECUTED','ROLLED_BACK']
@@ -90,6 +91,7 @@ def create_app(settings:Settings|None=None):
     store=store_factory(settings.database,settings.scopes,settings.lease_seconds)
     service=Service(store)
     app=FastAPI(title='OptiMesh Stage B backend',version='0.3.0',description='Durable metadata API. Default: Mock Sandbox with rules. External adapters require encrypted trusted server configuration; opt-in LLM selects constrained metadata only. Production identity requires verified server-managed role. No live account verification is claimed.')
+    configure_cors(app)
     app.state.store=store;app.state.service=service
 
     @app.exception_handler(DomainError)

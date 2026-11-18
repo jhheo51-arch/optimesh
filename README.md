@@ -12,6 +12,12 @@ SaaS 설정 변경을 **진단 → 계획 → 사람의 선택 승인 → 실행
 
 `backend/Dockerfile`, 고정 의존성을 참조하는 `backend/requirements.txt`, `frontend/vercel.json`, 서비스별 환경변수와 [배포 안내](DEPLOYMENT.md)를 추가했습니다. 운영 BFF 세션은 최대 10분의 암호화 쿠키를 사용하며 Vercel 인스턴스 메모리에 의존하지 않습니다. 실제 계정 연결, 컨테이너 실행과 클라우드 배포는 로컬 구현만으로 수락하지 않습니다. 최신 근거와 사용 제한은 [Step5 기록](docs/step5/ACCEPTANCE.md)을 따릅니다.
 
+## 프롬프트 6의 현재 범위
+
+기존 Docker/Uvicorn/BFF/Vercel 설정을 재사용하고 `render.yaml`, `backend/railway.json`, 선택적 정확한 HTTPS Origin CORS와 운영 worker/종료 대기 설정을 추가했습니다. `NEXT_PUBLIC_API_URL` 대신 서버 전용 `OPTIMESH_BACKEND_URL`을 유지합니다. 최초 구축은 [DEVOPS.md](DEVOPS.md), 구조와 연결 등록은 [DEPLOYMENT.md](DEPLOYMENT.md), 범위와 로컬 검증은 [Step6 기록](docs/step6/ACCEPTANCE.md)을 따릅니다. 실제 계정과 비밀 입력, 최초 호스팅 수락은 아직 수행하지 않았습니다.
+
+이번 프롬프트 6 변경 후 Backend 전체 461개와 격리 SQL 14개 검사가 통과했습니다. 기존 의존성 경고 13개는 남아 있습니다. Docker 실행과 클라우드 구축은 미검증입니다.
+
 ## 문제 정의
 
 정리할 PR, 접근 통제가 빠진 테이블, 담당자가 없는 문서를 발견해도 바로 수정하면 안 됩니다. 제안이 잘못됐거나 승인 범위를 벗어나면 자동화가 오히려 운영 위험을 만듭니다.

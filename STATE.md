@@ -2,7 +2,13 @@
 
 ## 현재 단계와 다음 트리거
 
-**최신: 프롬프트 5 로컬 구현과 배포 준비 패키지 검증(2026-11-18).** 랜딩, 사용자 가정 ROI, `/dashboard` 분리, 서버와 분리된 공개 브라우저 모의 데모, 서버 등록 연결 선택 모달, 암호화 운영 세션 쿠키와 Docker/Vercel 배포 파일을 추가했다. 사용자는 기존 계약 유지와 서버 사전 등록 연결을 선택했다. 브라우저 PAT/Service Key 수집, OAuth, 새 연결 API, mock_mode 필드는 추가하지 않았다. 기존 4POST, 원본 계약과 migration은 불변이다.
+**최신: 프롬프트 6 배포 구성의 로컬 검증(2026-11-18).** 기존 Docker/Uvicorn/BFF/Vercel 설정을 재사용하고 Render Blueprint, Railway config, FRONTEND_URL의 선택적 정확한 HTTPS CORS와 worker/정상 종료 대기 옵션, DEVOPS.md를 추가했다. 기존 API/DDL 계약과 프런트는 유지했다. Backend461/SQL14 통과, 기존 경고13개 유지. 호스팅 설정은 로컬 구조/경로 검사이며 원격 provider schema 승인이나 실제 배포가 아니다.
+
+최신 근거는 `docs/step6/ACCEPTANCE.md`, 최초 구축 순서는 `DEVOPS.md`다. 계정/비밀/도메인과 Docker/호스팅 CLI를 사용하지 않아 실제 SaaS/Auth/TLS/컨테이너/클라우드는 미검증이다. 다음은 사용자 검토 후 호스팅 하나를 선택하고 계정과 비밀을 준비해 첫 Preview를 수락하는 것이다. 최초 검증 전에 자동 공개 배포를 켜지 않으며 기존 서버 사전 등록 연결 결정과 과거 제한을 유지한다. WSL은 사용하지 않았다.
+
+## Step5 마감 시점 역사 기록
+
+**이전: 프롬프트 5 로컬 구현과 배포 준비 패키지 검증(2026-11-18).** 랜딩, 사용자 가정 ROI, `/dashboard` 분리, 서버와 분리된 공개 브라우저 모의 데모, 서버 등록 연결 선택 모달, 암호화 운영 세션 쿠키와 Docker/Vercel 배포 파일을 추가했다. 사용자는 기존 계약 유지와 서버 사전 등록 연결을 선택했다. 브라우저 PAT/Service Key 수집, OAuth, 새 연결 API, mock_mode 필드는 추가하지 않았다. 기존 4POST, 원본 계약과 migration은 불변이다.
 
 Windows의 실제 결과는 backend457, frontend39, 타입/production build, SQL14 통과다. 최종 브라우저 모의55/100/55, 감사5/10, 업무API0, 새로고침55/감사0, PM HIGH 차단, 설정 모달 Escape 초점 복귀와375px 가로 넘침 없음을 확인했다. 실제 SaaS/운영 Auth/TLS/배포 검증이 아니며 Docker CLI도 없어 이미지 빌드는 미검증이다. 현재 근거는 `docs/step5/ACCEPTANCE.md`, 운영 설정은 `DEPLOYMENT.md`다. 다음은 사용자 검토와 명시적 후속 지시이며 자동 공개 배포나 실계정 쓰기를 시작하지 않는다. 과거 StageB와 roadmap 한계는 유지한다. Hermes/WSL은 사용하지 않았다.
 
