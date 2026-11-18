@@ -383,12 +383,13 @@ def test_config_ciphertext_cross_workspace_and_missing_setup_fail_closed(github)
     assert r.status_code==503 and r.json()['error']['code']=='connection_setup_required'
 
 
-def test_setup_utility_exclusive_files_and_encrypted_provision(tmp_path,monkeypatch,capsys):
+def test_setup_utility_exclusive_files_and_encrypted_provision(tmp_path,monkeypatch,capsys,check_private_file):
     import sys
     from app.connection_setup import main
     key=tmp_path/'server.key';cfgfile=tmp_path/'config.json';dbfile=tmp_path/'db.sqlite'
     monkeypatch.setattr(sys,'argv',['setup','keygen','--out',str(key)])
-    assert main()==0 and key.stat().st_mode&0o777==0o600
+    assert main()==0
+    check_private_file(key)
     assert main()==1
     monkeypatch.setenv('OPTIMESH_CONNECTION_KEY_FILE',str(key))
     config={'kind':'github','token':secrets.token_urlsafe(32),'owner':'team','repo':'project','stale_days':30,'planner_mode':'rule','allow_writes':False}

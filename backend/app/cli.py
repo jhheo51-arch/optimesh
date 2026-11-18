@@ -1,16 +1,15 @@
 """Explicit local provisioning and loopback server; tokens are private files, not logs."""
 import argparse
 import json
-import os
 from pathlib import Path
 import secrets
 from uuid import uuid4
 from .auth import Settings, issue_local_token
 from .durable import Store
+from .private_files import write_private_bytes
 
 def private_write(path,body):
-    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
-    with os.fdopen(fd,'w') as f: f.write(body)
+    write_private_bytes(path,body.encode('utf-8'))
 
 def local_settings(directory):
     root=Path(directory).resolve()

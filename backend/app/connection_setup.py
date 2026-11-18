@@ -6,6 +6,7 @@ from pathlib import Path
 from cryptography.fernet import Fernet
 from .adapters.config import ConnectionVault,provision_connection
 from .durable import Store,DomainError
+from .private_files import write_private_bytes
 
 def main():
     p=argparse.ArgumentParser(description='Trusted operator utility; never pass tokens as arguments')
@@ -16,9 +17,8 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='keygen':
-            fd=os.open(args.out,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
-            with os.fdopen(fd,'wb') as f:f.write(Fernet.generate_key()+b'\n')
-            print('Server key file created with mode 0600; key value not printed')
+            write_private_bytes(args.out,Fernet.generate_key()+b'\n')
+            print('Server key file created with owner-only permissions; key value not printed')
             return 0
         database=args.local_database or os.environ.get('OPTIMESH_DATABASE_URL')
         if not database or (args.local_database and '://' in database):raise DomainError('database_setup_required',503)
