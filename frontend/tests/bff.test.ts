@@ -1,9 +1,10 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {createServer} from 'node:http';import {mkdtemp,writeFile} from 'node:fs/promises';import {join} from 'node:path';import {createHmac} from 'node:crypto';import {handle,sessions} from '../src/lib/server';
+import {tmpdir} from 'node:os';
 const origin='http://127.0.0.1:3100',wid='11111111-1111-4111-8111-111111111111',uid='22222222-2222-4222-8222-222222222222';
 const req=(kind:string,b:unknown,extra:Record<string,string>={})=>new Request(origin+'/api/'+kind,{method:'POST',headers:{host:'127.0.0.1:3100',origin,'x-optimesh':'1','content-type':'application/json',...extra},body:JSON.stringify(b)});
 test('local real HTTP BFF: session derives fixed identity; body cannot grant role; only four paths; token never returned',async()=>{
  process.env.OPTIMESH_APP_ORIGIN=origin;process.env.OPTIMESH_LOCAL_DEMO='1';
- const dir=await mkdtemp('/home/jhheo51/.hermes/cache/scratch/optimesh-stage-b-frontend-unit-');process.env.OPTIMESH_LOCAL_DATA_DIR=dir;
+ const dir=await mkdtemp(join(tmpdir(),'optimesh-stage-b-frontend-unit-'));process.env.OPTIMESH_LOCAL_DATA_DIR=dir;
  const secret='unit-only-secret-'.repeat(4),header=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url'),claims=Buffer.from(JSON.stringify({sub:uid,app_metadata:{optimesh_role:'ADMIN'},exp:Math.floor(Date.now()/1000)+600})).toString('base64url'),raw=header+'.'+claims,token=raw+'.'+createHmac('sha256',secret).update(raw).digest('base64url');
  await writeFile(join(dir,'auth.key'),secret,{mode:0o600});await writeFile(join(dir,'admin.jwt'),token,{mode:0o600});await writeFile(join(dir,'identities.json'),JSON.stringify([{label:'admin',user_id:uid,workspace_id:wid,role:'ADMIN',token_file:'/DO_NOT_READ'}]),{mode:0o600});
  const calls:{url:string;body:any;authorized:boolean}[]=[];
