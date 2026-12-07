@@ -21,6 +21,8 @@ def main():
     commands=parser.add_subparsers(dest='command',required=True)
     commands.add_parser('init')
     serve=commands.add_parser('serve');serve.add_argument('--port',type=int,default=8000)
+    serve.add_argument('--crm-demo', action='store_true', help='Enable shared synthetic CRM demo in local mode')
+    serve.add_argument('--crm-live', action='store_true', help='Enable read-only Atlassian Cloud review on loopback')
     args=parser.parse_args()
     if args.command=='init':
         if not args.local_dir: parser.error('init requires --local-dir')
@@ -39,6 +41,19 @@ def main():
         from .api import create_app
         import uvicorn
         settings=local_settings(args.local_dir) if args.local_dir else Settings.from_env()
-        uvicorn.run(create_app(settings),host='127.0.0.1',port=args.port,proxy_headers=False,access_log=False)
+        app = create_app(settings)
+        if args.crm_live:
+            if not args.local_dir:
+                parser.error('--crm-live requires --local-dir')
+            from .crm_live import mount_live_review
+            mount_live_review(app, args.port)
+            from .kafka_rehearsal import mount_kafka_rehearsal
+            mount_kafka_rehearsal(app, Path(args.local_dir), args.port)
+        if args.crm_demo:
+            if not args.local_dir:
+                parser.error('--crm-demo requires --local-dir')
+            from .crm_demo import mount_crm_demo
+            mount_crm_demo(app, Path(args.local_dir), args.port)
+        uvicorn.run(app,host='127.0.0.1',port=args.port,proxy_headers=False,access_log=False)
 
 if __name__=='__main__': main()

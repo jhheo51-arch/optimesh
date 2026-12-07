@@ -1,8 +1,12 @@
 # OptiMesh 작업 상태
 
-## 현재 단계와 다음 트리거
+## 2026-12-07 최종 로컬 검증
 
-**최신: 프롬프트 6 배포 구성의 로컬 검증(2026-11-18).** 기존 Docker/Uvicorn/BFF/Vercel 설정을 재사용하고 Render Blueprint, Railway config, FRONTEND_URL의 선택적 정확한 HTTPS CORS와 worker/정상 종료 대기 옵션, DEVOPS.md를 추가했다. 기존 API/DDL 계약과 프런트는 유지했다. Backend461/SQL14 통과, 기존 경고13개 유지. 호스팅 설정은 로컬 구조/경로 검사이며 원격 provider schema 승인이나 실제 배포가 아니다.
+공개 Apache Kafka Jira와 Confluence의 읽기 전용 조회, 로컬 담당자 변경안과 묶음 충돌 검증을 완료했다. 현재 구현과 실계정 미검증 범위는 [README](README.md)에 정리했다.
+
+## 2026-11-18 배포 구성 검증 당시 기록
+
+**프롬프트 6 배포 구성의 로컬 검증(2026-11-18).** 기존 Docker/Uvicorn/BFF/Vercel 설정을 재사용하고 Render Blueprint, Railway config, FRONTEND_URL의 선택적 정확한 HTTPS CORS와 worker/정상 종료 대기 옵션, DEVOPS.md를 추가했다. 기존 API/DDL 계약과 프런트는 유지했다. Backend461/SQL14 통과, 기존 경고13개 유지. 호스팅 설정은 로컬 구조/경로 검사이며 원격 provider schema 승인이나 실제 배포가 아니다.
 
 최신 근거는 `docs/step6/ACCEPTANCE.md`, 최초 구축 순서는 `DEVOPS.md`다. 계정/비밀/도메인과 Docker/호스팅 CLI를 사용하지 않아 실제 SaaS/Auth/TLS/컨테이너/클라우드는 미검증이다. 다음은 사용자 검토 후 호스팅 하나를 선택하고 계정과 비밀을 준비해 첫 Preview를 수락하는 것이다. 최초 검증 전에 자동 공개 배포를 켜지 않으며 기존 서버 사전 등록 연결 결정과 과거 제한을 유지한다. WSL은 사용하지 않았다.
 
